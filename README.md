@@ -1,4 +1,4 @@
-# Md Hassan — ML Systems & Cybersecurity Portfolio
+# Md Hassan 
 
 Welcome to my personal portfolio project. This repository contains the source code for my professional website, showcasing my research focus in cybersecurity, applied machine learning, and systems-level engineering.
 
