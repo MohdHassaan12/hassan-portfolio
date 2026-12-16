@@ -34,10 +34,10 @@
       <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
         <span></span><span></span>
       </button>
-      <a class="brand" href="#readme"><span class="brand-mark" aria-hidden="true">&gt;_</span> Md Hassan</a>
+      <a class="brand" href="#readme"><span class="brand-mark" aria-hidden="true"></span> Md Hassan</a>
       <a class="topbar-link" href="https://github.com/MohdHassaan12" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p class="topbar-mid mono">portfolio / iit-kanpur</p>
+    <nav class="topbar-mid mono" aria-label="Pages"><a href="./" aria-current="page" class="on">Research</a><a href="photonics/">Photonics</a><a href="updates/">Updates</a><a href="sports/">Sports</a></nav>
     <div class="topbar-right">
       <button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme (t)">
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -48,54 +48,45 @@
 
   <div class="shell">
     <!-- ============ SIDEBAR / FILE TREE ============ -->
-    <aside class="sidebar" id="sidebar" aria-label="Sections">
-      <p class="tree-root mono">~/hassan</p>
-      <nav class="tree mono" aria-label="Primary">
-        <div class="tree-group">
-          <a href="#readme" data-file="readme.md">readme.md</a>
-          <a href="#now" data-file="now.md">now.md</a>
-          <a href="#about" data-file="about.md">about.md</a>
-        </div>
-        <div class="tree-group">
-          <p class="tree-dir">research/</p>
-          <a href="#research" data-file="research/interests.md">interests.md</a>
-          <a href="#teachcheck" data-file="research/teachcheck.md">teachcheck.md</a>
-          <a href="#publications" data-file="research/publications.md">publications.md</a>
-          <a href="photonics/" class="tree-file-ext">photonics/ <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="tree-group">
-          <p class="tree-dir">work/</p>
-          <a href="#projects" data-file="work/case-studies.md">case-studies.md</a>
-          <a href="#more-projects" data-file="work/more-projects.md">more-projects.md</a>
-          <a href="#experience" data-file="work/experience.md">experience.md</a>
-        </div>
-        <div class="tree-group">
-          <p class="tree-dir">record/</p>
-          <a href="#qualifications" data-file="record/qualifications.md">qualifications.md</a>
-          <a href="#education" data-file="record/education.md">education.md</a>
-          <a href="#toolbox" data-file="record/toolbox.md">toolbox.md</a>
-        </div>
-        <div class="tree-group">
-          <a href="#contact" data-file="contact.md">contact.md</a>
-          <a href="assets/cv/Md_Hassan_CV.pdf" target="_blank" rel="noopener" class="tree-file-ext">cv.pdf <span aria-hidden="true">↗</span></a>
-        </div>
+    <aside class="sidebar" id="sidebar" aria-label="Navigation">
+      <div class="side-id">
+        <p class="side-name">Md Hassan</p>
+        <p class="side-sub mono">M.Tech · IIT Kanpur</p>
+      </div>
+      <nav class="side-pages mono" aria-label="Pages"><a href="./" aria-current="page" class="on">Research</a><a href="photonics/">Photonics</a><a href="updates/">Updates</a><a href="sports/">Sports</a></nav>
+      <p class="side-label mono">On this page</p>
+      <nav class="tree mono" aria-label="Sections">
+          <a href="#readme" data-file="Overview"><span class="n">00</span>Overview</a>
+          <a href="#now" data-file="Now"><span class="n">01</span>Now</a>
+          <a href="#about" data-file="About"><span class="n">02</span>About</a>
+          <a href="#research" data-file="Research interests"><span class="n">03</span>Research interests</a>
+          <a href="#teachcheck" data-file="TeachCheck"><span class="n sub">↳</span>TeachCheck</a>
+          <a href="#publications" data-file="Publications"><span class="n">04</span>Publications</a>
+          <a href="#projects" data-file="Case studies"><span class="n">05</span>Case studies</a>
+          <a href="#more-projects" data-file="More projects"><span class="n">06</span>More projects</a>
+          <a href="#experience" data-file="Experience"><span class="n">07</span>Experience</a>
+          <a href="#qualifications" data-file="Qualifications"><span class="n">08</span>Qualifications</a>
+          <a href="#education" data-file="Education"><span class="n">09</span>Education</a>
+          <a href="#toolbox" data-file="Toolbox"><span class="n">10</span>Toolbox</a>
+          <a href="#contact" data-file="Contact"><span class="n">11</span>Contact</a>
+        <a href="assets/cv/Md_Hassan_CV.pdf" target="_blank" rel="noopener" class="ext"><span class="n">↗</span>CV (PDF)</a>
       </nav>
-      <div class="tree-foot mono" aria-hidden="true">
-        <span>branch</span><span class="accent">main</span>
+      <div class="tree-foot mono">
+        <span class="lambda-swatch" aria-hidden="true"></span><span id="lambdaRead">λ 532 nm</span>
       </div>
     </aside>
 
     <!-- ============ EDITOR PANE ============ -->
     <div class="pane">
       <div class="tabbar mono">
-        <span class="tab"><span class="tab-dim">~/</span><span id="tabName">readme.md</span></span>
-        <span class="tab-meta">utf-8 · read-only</span>
+        <span class="tab"><span id="tabName">Overview</span></span>
+        <span class="tab-meta" id="tabMeta"></span>
       </div>
 
       <main class="page" id="main">
 
         <!-- README / HERO -->
-        <section id="readme" class="hero" data-file="readme.md">
+        <section id="readme" class="hero" data-file="Overview">
           <div class="hero-text">
             <h1>Md Hassan</h1>
             <p class="meta mono">Kanpur, India · M.Tech, IIT Kanpur · B.Tech CSE, MANUU</p>
@@ -130,10 +121,19 @@
             </div>
           </aside>
         </section>
+        <figure class="spectrum" id="spectrum">
+          <canvas aria-hidden="true"></canvas>
+          <figcaption class="mono">
+            <span>Young's double slit · light on the screen</span>
+            <span class="spec-l" id="lambdaLabel">λ = 532 nm</span>
+            <span class="spec-hint">move across to change the wavelength</span>
+          </figcaption>
+        </figure>
+
 
         <!-- NOW -->
-        <section id="now" class="block" data-file="now.md">
-          <h2><span class="dot">./</span>Now</h2>
+        <section id="now" class="block" data-file="Now">
+          <h2><span class="dot">01</span>Now</h2>
           <p class="updated mono">last updated · Dec 2026</p>
           <ul class="now-list">
             <li><span class="mono k">study</span> First year of the M.Tech at IIT Kanpur, which I started in June 2026.</li>
@@ -145,8 +145,8 @@
         </section>
 
         <!-- ABOUT -->
-        <section id="about" class="block" data-file="about.md">
-          <h2><span class="dot">./</span>About</h2>
+        <section id="about" class="block" data-file="About">
+          <h2><span class="dot">02</span>About</h2>
           <figure class="about-photo">
             <img src="assets/images/hassan-seated.jpg" alt="Md Hassan seated in a grey armchair, wearing a white shirt" width="1200" height="1014" loading="lazy" />
           </figure>
@@ -167,8 +167,8 @@
         </section>
 
         <!-- RESEARCH INTERESTS -->
-        <section id="research" class="block" data-file="research/interests.md">
-          <h2><span class="dot">./</span>Research interests</h2>
+        <section id="research" class="block" data-file="Research interests">
+          <h2><span class="dot">03</span>Research interests</h2>
           <div class="interests">
             <article class="interest">
               <p class="mono k">01 · main focus</p>
@@ -190,8 +190,8 @@
         </section>
 
         <!-- PUBLICATIONS -->
-        <section id="publications" class="block" data-file="research/publications.md">
-          <h2><span class="dot">./</span>Publications</h2>
+        <section id="publications" class="block" data-file="Publications">
+          <h2><span class="dot">04</span>Publications</h2>
           <article class="pub">
             <p class="mono k"><span class="badge">under review</span> 2026</p>
             <h3>Merged flow-timeout releases inflate VPN traffic classification results on ISCXVPN2016: A leakage-controlled, latency-aware re-evaluation with VPN-IDX</h3>
@@ -201,12 +201,12 @@
         </section>
 
         <!-- CASE STUDIES -->
-        <section id="projects" class="block" data-file="work/case-studies.md">
-          <h2><span class="dot">./</span>Case studies</h2>
+        <section id="projects" class="block" data-file="Case studies">
+          <h2><span class="dot">05</span>Case studies</h2>
           <p class="intro">Four projects, each written up as the problem, what I did, what came out of it, and what I would do next.</p>
 
           <!-- TeachCheck -->
-          <article class="case" id="teachcheck" data-file="research/teachcheck.md">
+          <article class="case" id="teachcheck" data-file="TeachCheck">
             <p class="mono k">Jul – Nov 2026 · research project · video generation &amp; multimodal evaluation</p>
             <h3>TeachCheck: does a generated teaching video actually teach?</h3>
             <dl class="case-grid">
@@ -217,15 +217,15 @@
               <dt>Benchmark</dt>
               <dd><strong>NOVEL-12</strong>: 12 previously unseen mathematical concepts and 96 held-out questions, to test whether videos teach genuinely new ideas.</dd>
             </dl>
-            <p class="case-links mono"><a href="https://github.com/MohdHassaan12/Code2Video" target="_blank" rel="noopener">source on GitHub ↗</a></p>
+            <p class="case-links mono"><button type="button" class="pv-btn mono" data-preview="teachcheck" data-repo="MohdHassaan12/Code2Video" data-name="TeachCheck">▶ preview</button><a href="https://github.com/MohdHassaan12/Code2Video" target="_blank" rel="noopener">source on GitHub ↗</a></p>
           </article>
 
           <!-- VPN -->
           <article class="case" id="vpn">
-            <p class="mono k">2025 – present · lead researcher · Python, Scapy, scikit-learn</p>
-            <h3>Detecting encrypted VPN traffic</h3>
+            <p class="mono k">2025 – 2026 · lead researcher · Python, Scapy, TensorFlow, XGBoost</p>
+            <h3>VPN-IDX: detecting encrypted VPN traffic without decrypting it</h3>
 
-            <figure class="diagram" aria-label="Pipeline: captured packets are parsed with Scapy, turned into flow features, scored by an ML classifier, and checked by deep packet inspection before a verdict">
+            <figure class="diagram" aria-label="Pipeline: captured packets are turned into packet-block representations and flow statistics, classified by a CNN plus XGBoost model, and cross-checked with TLS fingerprints and IP reputation before a verdict">
               <svg viewBox="0 0 640 120" role="img" aria-hidden="true">
                 <g class="d-lines">
                   <path d="M108 60 H128"/><path d="M232 60 H252"/><path d="M356 60 H376"/>
@@ -236,9 +236,9 @@
                 </g>
                 <g class="d-boxes">
                   <rect x="4" y="38" width="104" height="44" rx="6"/><text x="56" y="65">packets</text>
-                  <rect x="128" y="38" width="104" height="44" rx="6"/><text x="180" y="65">Scapy parse</text>
-                  <rect x="252" y="38" width="104" height="44" rx="6"/><text x="304" y="65">flow features</text>
-                  <rect x="376" y="38" width="104" height="44" rx="6"/><text x="428" y="65">ML + DPI</text>
+                  <rect x="128" y="38" width="104" height="44" rx="6"/><text x="180" y="65">PBT + flows</text>
+                  <rect x="252" y="38" width="104" height="44" rx="6"/><text x="304" y="65">CNN + XGBoost</text>
+                  <rect x="376" y="38" width="104" height="44" rx="6"/><text x="428" y="65">JA3 · SNI · IP</text>
                   <rect x="516" y="16" width="120" height="36" rx="6" class="d-out vpn"/><text x="576" y="39">VPN</text>
                   <rect x="516" y="68" width="120" height="36" rx="6" class="d-out ok"/><text x="576" y="91">not VPN</text>
                 </g>
@@ -250,30 +250,30 @@
               <dt>Problem</dt>
               <dd>VPN payloads are encrypted, so rules that look at ports or payload signatures miss a lot of tunnels.</dd>
               <dt>What I did</dt>
-              <dd>Built a pipeline that parses packets with Scapy, extracts flow-level features and runs ML classifiers alongside deep packet inspection, so each layer covers cases the other misses.</dd>
+              <dd>Turned captured traffic into packet-block (PBT) representations fused with flow statistics, and trained a hybrid CNN + XGBoost model on them. Its output is cross-checked with signals that need no decryption: IP reputation, passive TLS/TCP fingerprints (JA3, SNI, MSS) and OSINT-based risk scores.</dd>
               <dt>Result</dt>
               <dd>A hybrid CNN + XGBoost model on packet-block representations reached a 90.3% F1-score at a 3% false-positive rate, classifying application traffic from as few as three packets, with 122.9 ms P99 latency in a simulated cloud deployment. A co-authored paper is under review.</dd>
               <dt>Next</dt>
               <dd>Testing on traffic captured on different networks, to see how well the features hold up away from the data they were trained on.</dd>
             </dl>
-            <p class="case-links mono"><a href="https://github.com/MohdHassaan12/VPN-Detection-Deanonymisation" target="_blank" rel="noopener">source on GitHub ↗</a></p>
+            <p class="case-links mono"><button type="button" class="pv-btn mono" data-preview="vpn" data-repo="MohdHassaan12/VPN-Detection-Deanonymisation" data-name="VPN-IDX">▶ preview</button><a href="https://github.com/MohdHassaan12/VPN-Detection-Deanonymisation" target="_blank" rel="noopener">source on GitHub ↗</a></p>
           </article>
 
           <!-- IDS -->
           <article class="case" id="ids">
-            <p class="mono k">2024 · ML engineer · Python, scikit-learn</p>
+            <p class="mono k">2024 · ML engineer · Python, scikit-learn, Docker</p>
             <h3>Intrusion detection with fewer false alarms</h3>
             <dl class="case-grid">
               <dt>Problem</dt>
               <dd>Network intrusion detectors that raise too many false alerts get ignored, and slow ones can't keep up with busy networks.</dd>
               <dt>What I did</dt>
-              <dd>Trained ML models to classify network threats and flag anomalies in real time, using feature engineering to sharpen what the models see.</dd>
+              <dd>Engineered features from NetFlow records and packet captures (PCAP), trained ML models to classify threats and flag anomalies in real time, and benchmarked them against signature-based IDS baselines.</dd>
               <dt>Result</dt>
-              <dd>Feature engineering improved detection accuracy and cut false alerts, and I tuned the model to keep up with high-throughput traffic.</dd>
+              <dd>A deployed, Dockerised detector with inference latency under 10 ms per prediction, fast enough for high-throughput traffic.</dd>
               <dt>Next</dt>
               <dd>Reusing the flow features from the VPN project here, since both look at the same kind of traffic.</dd>
             </dl>
-            <p class="case-links mono"><a href="https://github.com/MohdHassaan12/ai-powered-intrusion-detection-system" target="_blank" rel="noopener">source on GitHub ↗</a></p>
+            <p class="case-links mono"><button type="button" class="pv-btn mono" data-preview="ids" data-repo="MohdHassaan12/ai-powered-intrusion-detection-system" data-name="Intrusion detection">▶ preview</button><a href="https://github.com/MohdHassaan12/ai-powered-intrusion-detection-system" target="_blank" rel="noopener">source on GitHub ↗</a></p>
           </article>
 
           <!-- Phishing -->
@@ -295,21 +295,21 @@
         </section>
 
         <!-- MORE PROJECTS -->
-        <section id="more-projects" class="block" data-file="work/more-projects.md">
-          <h2><span class="dot">./</span>More projects</h2>
+        <section id="more-projects" class="block" data-file="More projects">
+          <h2><span class="dot">06</span>More projects</h2>
           <ul class="rows">
             <li>
-              <div><a href="https://github.com/MohdHassaan12/M-ACT" target="_blank" rel="noopener"><strong>M-ACT</strong></a> · Mirrored Active Collaborative Tunnel</div>
+              <div><a href="https://github.com/MohdHassaan12/M-ACT" target="_blank" rel="noopener"><strong>M-ACT</strong></a> · Mirrored Active Collaborative Tunnel <button type="button" class="pv-btn mono" data-preview="mact" data-repo="MohdHassaan12/M-ACT" data-name="M-ACT">▶ preview</button></div>
               <p>Mirrors a local development environment to a persistent URL, so a remote teammate can see and debug it live.</p>
               <span class="mono k">2025 · systems</span>
             </li>
             <li>
-              <div><a href="https://github.com/MohdHassaan12/learn2play" target="_blank" rel="noopener"><strong>Learn2Play</strong></a> · adaptive sports learning</div>
+              <div><a href="https://github.com/MohdHassaan12/learn2play" target="_blank" rel="noopener"><strong>Learn2Play</strong></a> · adaptive sports learning <button type="button" class="pv-btn mono" data-preview="learn2play" data-repo="MohdHassaan12/learn2play" data-name="Learn2Play">▶ preview</button></div>
               <p>Models how each user behaves and adapts the content they see to keep them engaged.</p>
               <span class="mono k">2024 – 25 · ML</span>
             </li>
             <li>
-              <div><a href="https://github.com/MohdHassaan12/athletic-assistant" target="_blank" rel="noopener"><strong>Athletic Assistant</strong></a> · fitness tracker in C</div>
+              <div><a href="https://github.com/MohdHassaan12/athletic-assistant" target="_blank" rel="noopener"><strong>Athletic Assistant</strong></a> · fitness tracker in C <button type="button" class="pv-btn mono" data-preview="athletic" data-repo="MohdHassaan12/athletic-assistant" data-name="Athletic Assistant">▶ preview</button></div>
               <p>BMI/BMR calculations and a diet planner built on the user's own numbers, structured so it could later plug into an XR workout app.</p>
               <span class="mono k">2023 · C</span>
             </li>
@@ -317,8 +317,8 @@
         </section>
 
         <!-- EXPERIENCE -->
-        <section id="experience" class="block" data-file="work/experience.md">
-          <h2><span class="dot">./</span>Experience</h2>
+        <section id="experience" class="block" data-file="Experience">
+          <h2><span class="dot">07</span>Experience</h2>
           <ol class="timeline">
             <li>
               <p class="mono k">Jul 2026 – present · remote</p>
@@ -344,8 +344,8 @@
         </section>
 
         <!-- QUALIFICATIONS -->
-        <section id="qualifications" class="block" data-file="record/qualifications.md">
-          <h2><span class="dot">./</span>Qualifications</h2>
+        <section id="qualifications" class="block" data-file="Qualifications">
+          <h2><span class="dot">08</span>Qualifications</h2>
           <p class="intro">For readers outside India: GATE is the national entrance exam for postgraduate study in engineering and science, organised each year by one of the IITs or IISc. UGC NET is the national test of eligibility for teaching (Assistant Professor) in Indian universities.</p>
           <table class="ledger">
             <thead><tr><th>Exam</th><th>Paper</th><th>Organised by</th></tr></thead>
@@ -359,8 +359,8 @@
         </section>
 
         <!-- EDUCATION -->
-        <section id="education" class="block" data-file="record/education.md">
-          <h2><span class="dot">./</span>Education</h2>
+        <section id="education" class="block" data-file="Education">
+          <h2><span class="dot">09</span>Education</h2>
           <ul class="rows">
             <li>
               <div><strong>M.Tech</strong> · Indian Institute of Technology Kanpur</div>
@@ -376,8 +376,8 @@
         </section>
 
         <!-- TOOLBOX -->
-        <section id="toolbox" class="block" data-file="record/toolbox.md">
-          <h2><span class="dot">./</span>Toolbox</h2>
+        <section id="toolbox" class="block" data-file="Toolbox">
+          <h2><span class="dot">10</span>Toolbox</h2>
           <dl class="toolbox mono">
             <dt>languages</dt><dd>Python, C++, C, MATLAB, Bash</dd>
             <dt>ml</dt><dd>scikit-learn, TensorFlow, XGBoost</dd>
@@ -388,8 +388,8 @@
         </section>
 
         <!-- CONTACT -->
-        <section id="contact" class="block" data-file="contact.md">
-          <h2><span class="dot">./</span>Contact</h2>
+        <section id="contact" class="block" data-file="Contact">
+          <h2><span class="dot">11</span>Contact</h2>
           <p class="prose-p">I am applying for graduate study (MS / PhD) for Fall 2027, in computer vision and generative AI, and in photonics. If you are a faculty member or researcher and my work fits your group, I would be glad to hear from you. Email is the best way to reach me, and my CV has full details.</p>
           <p class="links mono big">
             <a href="mailto:mhassan26@iitk.ac.in">mhassan26@iitk.ac.in</a> ·
@@ -419,10 +419,24 @@
     </div>
   </div>
 
+
+  <!-- ============ PROJECT PREVIEW ============ -->
+  <div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+    <div class="pv-box">
+      <div class="pv-head mono">
+        <span class="pv-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="pvTitle">preview</span>
+        <span class="pv-tabs" id="pvTabs" role="tablist"></span>
+        <a id="pvOpen" href="#" target="_blank" rel="noopener">open ↗</a>
+        <button type="button" class="pv-close" id="pvClose" aria-label="Close preview">✕</button>
+      </div>
+      <div class="pv-body" id="pvBody"></div>
+    </div>
+  </div>
   <!-- ============ STATUS BAR ============ -->
   <button class="statusbar mono" id="paletteBtn" aria-label="Open command palette">
-    <span class="prompt">hassan@iitk:~$</span>
-    <span class="hint">open navigation</span>
+    <span class="prompt">⌕</span>
+    <span class="hint">search &amp; jump</span>
     <span class="spacer"></span>
     <span class="pos" id="scrollPos">0%</span>
     <kbd>⌘K</kbd>
