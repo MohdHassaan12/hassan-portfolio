@@ -43,7 +43,7 @@
   if ('IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) setActive(e.target.id, e.target.getAttribute('data-file'));
+        if (e.isIntersecting && window.scrollY >= 60) setActive(e.target.id, e.target.getAttribute('data-file'));
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
     sections.forEach(function (s) { spy.observe(s); });

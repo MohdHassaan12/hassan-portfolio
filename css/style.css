@@ -112,17 +112,20 @@ kbd {
 .side-pages a:hover { border-color: #7fd1b4; color: #fff; }
 .side-pages a.on { background: #7fd1b4; border-color: #7fd1b4; color: #10201b; }
 .side-label { margin: 14px 18px 6px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--chrome-dim); }
-.tree { flex: 1; font-size: 13px; padding-bottom: 10px; }
+.tree { flex: 1; font-size: 13px; padding: 10px 10px 12px; display: grid; gap: 8px; align-content: start; }
+.tree-group { border: 1px solid var(--chrome-line); border-radius: 8px; padding: 6px 0 6px; background: rgba(255, 255, 255, 0.015); }
+.tree-dir { margin: 2px 12px 4px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #7fd1b4; opacity: 0.8; }
 .tree a {
-  display: flex; gap: 10px; padding: 5px 18px; color: var(--chrome-text); text-decoration: none;
+  display: flex; gap: 10px; padding: 4px 12px; color: var(--chrome-text); text-decoration: none;
   border-left: 2px solid transparent; transition: background 0.15s, color 0.15s;
 }
 .tree a .n { color: var(--chrome-dim); width: 18px; flex: none; }
-.tree a .n.sub { text-align: right; }
+.tree a.sub { padding-left: 24px; font-size: 12px; color: var(--chrome-dim); }
+.tree a.sub .n { width: 10px; }
 .tree a:hover { background: rgba(255, 255, 255, 0.04); color: #fff; }
 .tree a.active { background: rgba(127, 209, 180, 0.08); color: #7fd1b4; border-left-color: #7fd1b4; }
 .tree a.active .n { color: #7fd1b4; }
-.tree a.ext { margin-top: 8px; }
+
 .tree-foot { display: flex; align-items: center; gap: 8px; padding: 10px 18px; font-size: 11px; color: var(--chrome-text); border-top: 1px solid var(--chrome-line); }
 .lambda-swatch { width: 10px; height: 10px; border-radius: 50%; background: var(--beam, #7fd1b4); box-shadow: 0 0 10px var(--beam, #7fd1b4); }
 .accent { color: var(--accent); }
