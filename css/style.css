@@ -150,7 +150,7 @@ h1 { font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 400; line-height: 1.05;
 .hero-card { text-align: right; }
 .hero-card img {
   width: 132px; height: 152px; object-fit: cover; border-radius: 6px; display: block; margin-left: auto;
-  filter: grayscale(1) contrast(1.05); border: 1px solid var(--rule);
+  border: 1px solid var(--rule);
 }
 .hero-card-body { margin-top: 18px; }
 .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin: 0 0 8px; }
@@ -168,6 +168,9 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; margin: 0 0 8px; }
 .updated { font-size: 12px; color: var(--ink-3); margin: -10px 0 14px; }
 .intro, .prose-p { color: var(--ink-2); margin: 0 0 20px; }
 .prose p { margin: 0 0 14px; }
+.about-photo { float: right; width: 300px; margin: 4px 0 16px 28px; }
+.about-photo img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--rule); }
+#about::after { content: ""; display: block; clear: both; }
 
 .now-list { list-style: none; margin: 0; padding: 0; }
 .now-list li { display: grid; grid-template-columns: 70px 1fr; gap: 12px; padding: 6px 0; }
@@ -340,6 +343,7 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; margin: 0 0 8px; }
   .rows li { grid-template-columns: 1fr; }
   .rows li > .k { grid-column: 1; grid-row: auto; padding-top: 6px; }
   .form { grid-template-columns: 1fr; }
+  .about-photo { float: none; width: 100%; margin: 0 0 18px; }
   .diagram { overflow-x: auto; }
   .diagram svg { min-width: 560px; }
   .diagram figcaption { text-align: left; }
