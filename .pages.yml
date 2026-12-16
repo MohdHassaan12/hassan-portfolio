@@ -1,0 +1,79 @@
+# Pages CMS (https://pagescms.org) settings.
+# Sign in at https://app.pagescms.org with GitHub, open this repository,
+# and these appear as simple forms. Saving commits to GitHub, and Vercel redeploys.
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: updates
+    label: Updates (photo feed)
+    type: file
+    path: content/updates.json
+    list: true
+    fields:
+      - { name: date, label: Date, type: date, required: true }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: place, label: Place, type: string, description: "e.g. IIT Kanpur, Lecture Hall Complex" }
+      - name: tag
+        label: Category
+        type: select
+        options:
+          values: [Academic, Research, Talk, Event, Sports, Other]
+      - { name: text, label: What happened, type: text }
+      - { name: photos, label: Photos, type: image, list: true }
+      - { name: link, label: Link (optional), type: string }
+
+  - name: sports
+    label: Sports profile
+    type: file
+    path: content/sports.json
+    fields:
+      - { name: intro, label: Short introduction, type: text }
+      - { name: sports, label: Sports you play, type: string, list: true }
+      - name: stats
+        label: Highlight numbers (e.g. "12" + "tournaments played")
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Number or short value, type: string }
+          - { name: label, label: What it counts, type: string }
+      - name: journey
+        label: Journey (childhood to now)
+        type: object
+        list: true
+        fields:
+          - { name: years, label: Years, type: string, description: "e.g. 2012 – 2016" }
+          - { name: level, label: Level, type: string, description: "e.g. School, District, State, University" }
+          - { name: team, label: Team or club, type: string }
+          - { name: text, label: What you did, type: text }
+      - name: tournaments
+        label: Tournaments
+        type: object
+        list: true
+        fields:
+          - { name: year, label: Year, type: string }
+          - { name: name, label: Tournament, type: string }
+          - { name: level, label: Level, type: string }
+          - name: result
+            label: Result
+            type: select
+            options:
+              values: [Winner, Runner-up, Semi-final, Participated, Other]
+          - { name: role, label: Your role, type: string, description: "e.g. Captain, Striker, Best player" }
+      - { name: photos, label: Photos, type: image, list: true }
+
+  - name: projects
+    label: Project demos (GIF, video or live link)
+    type: file
+    path: content/projects.json
+    list: true
+    fields:
+      - name: id
+        label: Project
+        type: select
+        options:
+          values: [teachcheck, vpn, ids, mact, learn2play, athletic]
+      - { name: demo, label: GIF or short video, type: file }
+      - { name: live, label: Live URL (optional), type: string }
+      - { name: caption, label: Caption, type: string }

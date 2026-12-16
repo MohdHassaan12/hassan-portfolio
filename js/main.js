@@ -37,7 +37,7 @@
   var tabName = $('#tabName');
   var links = $$('.tree a[href^="#"]');
   function setActive(id, file) {
-    tabName.textContent = file;
+    if (tabName) tabName.textContent = file;
     links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
   }
   if ('IntersectionObserver' in window) {
@@ -48,13 +48,14 @@
     }, { rootMargin: '-30% 0px -60% 0px' });
     sections.forEach(function (s) { spy.observe(s); });
   }
-  setActive('readme', 'readme.md');
+  if (sections[0]) setActive(sections[0].id, sections[0].getAttribute('data-file'));
 
   var pos = $('#scrollPos');
   function onScroll() {
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var p = max > 0 ? Math.round((window.scrollY / max) * 100) : 0;
     pos.textContent = p + '%';
+    if (window.scrollY < 60 && sections[0]) setActive(sections[0].id, sections[0].getAttribute('data-file'));
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -79,7 +80,8 @@
   var selected = 0;
   var lastFocus = null;
 
-  function go(id) { return function () { closePalette(); var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); history.replaceState(null, '', '#' + id); }; }
+  function go(id) { return function () { closePalette(); var el = document.getElementById(id); if (!el) { window.location.href = BASE + '#' + id; return; } el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); history.replaceState(null, '', '#' + id); }; }
+  function page(path) { return function () { closePalette(); window.location.href = BASE + path; }; }
   function say(text) { return function () { out.textContent = text; input.value = ''; render(); input.focus(); }; }
 
   var commands = [
@@ -99,7 +101,10 @@
     { label: 'education', hint: 'IIT Kanpur, MANUU', run: go('education') },
     { label: 'toolbox', hint: 'languages & tools', run: go('toolbox') },
     { label: 'contact', hint: 'g c', run: go('contact') },
-    { label: BASE ? 'main page' : 'photonics page', hint: BASE ? 'AI & vision research' : 'integrated photonics', run: function () { closePalette(); window.location.href = BASE ? BASE : 'photonics/'; } },
+    { label: 'page: research', hint: 'AI & vision research', run: page('') },
+    { label: 'page: photonics', hint: 'integrated photonics', run: page('photonics/') },
+    { label: 'page: updates', hint: 'photos & news', run: page('updates/') },
+    { label: 'page: sports', hint: 'football & athletics', run: page('sports/') },
     { label: 'open cv.pdf', hint: 'new tab', run: function () { closePalette(); window.open(CV, '_blank', 'noopener'); } },
     { label: 'copy email', hint: EMAIL, run: function () {
         var done = say('copied ' + EMAIL + ' to clipboard');
@@ -115,7 +120,7 @@
   // Hidden commands: only match when typed in full.
   var hidden = [
     { label: 'sudo hire hassan', run: say('permission granted. next step: ' + EMAIL) },
-    { label: 'ls', run: say('readme.md  now.md  about.md  research/  photonics/  work/  record/  contact.md  cv.pdf') },
+    { label: 'ls', run: say('research/  photonics/  updates/  sports/  cv.pdf') },
     { label: 'exit', run: function () { closePalette(); } }
   ];
 
@@ -242,6 +247,170 @@
       }
       requestAnimationFrame(frame);
     })(start);
+  }
+
+  /* ---------- spectrum: Young's double slit, colour follows wavelength ---------- */
+  function wavelengthToRGB(nm) {
+    // Piecewise approximation of visible-light colour (after D. Bruton).
+    var r = 0, g = 0, b = 0;
+    if (nm < 440) { r = -(nm - 440) / 60; b = 1; }
+    else if (nm < 490) { g = (nm - 440) / 50; b = 1; }
+    else if (nm < 510) { g = 1; b = -(nm - 510) / 20; }
+    else if (nm < 580) { r = (nm - 510) / 70; g = 1; }
+    else if (nm < 645) { r = 1; g = -(nm - 645) / 65; }
+    else { r = 1; }
+    var f = nm < 420 ? 0.3 + 0.7 * (nm - 380) / 40 : nm > 700 ? 0.3 + 0.7 * (750 - nm) / 50 : 1;
+    return [r * f, g * f, b * f].map(function (v) { return Math.round(255 * Math.pow(Math.max(v, 0), 0.8)); });
+  }
+  var spec = $('#spectrum');
+  var lambdaLabel = $('#lambdaLabel'), lambdaRead = $('#lambdaRead');
+  function setBeam(nm) {
+    var c = wavelengthToRGB(nm), css = 'rgb(' + c.join(',') + ')';
+    root.style.setProperty('--beam', css);
+    var t = 'λ = ' + Math.round(nm) + ' nm';
+    if (lambdaLabel) lambdaLabel.textContent = t;
+    if (lambdaRead) lambdaRead.textContent = 'λ ' + Math.round(nm) + ' nm';
+    return c;
+  }
+  if (spec) {
+    var cv = $('canvas', spec), ctx = cv.getContext('2d');
+    var lambda = 532, target = null, specVisible = true;
+    // Slit separation d, slit width a, screen distance L (metres); screen spans ±10 mm.
+    var D = 0.25e-3, A = 0.05e-3, L = 1, HALF = 10e-3;
+    function draw(nm) {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = cv.clientWidth, h = cv.clientHeight;
+      if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var c = setBeam(nm), lam = nm * 1e-9;
+      ctx.fillStyle = '#07090a'; ctx.fillRect(0, 0, w, h);
+      var pts = [];
+      for (var x = 0; x < w; x++) {
+        var y = (x / w * 2 - 1) * HALF;
+        var beta = Math.PI * A * y / (lam * L);
+        var env = beta === 0 ? 1 : Math.pow(Math.sin(beta) / beta, 2);
+        var I = Math.pow(Math.cos(Math.PI * D * y / (lam * L)), 2) * env;
+        ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (I * 0.95).toFixed(3) + ')';
+        ctx.fillRect(x, 26, 1, h - 26);
+        pts.push(I);
+      }
+      // intensity profile on top
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1; ctx.beginPath();
+      for (var i = 0; i < pts.length; i++) { var yy = 22 - pts[i] * 18; i ? ctx.lineTo(i, yy) : ctx.moveTo(i, yy); }
+      ctx.stroke();
+      // soft vertical falloff so it reads like light on a screen
+      var g = ctx.createLinearGradient(0, 26, 0, h);
+      g.addColorStop(0, 'rgba(7,9,10,0.35)'); g.addColorStop(0.5, 'rgba(7,9,10,0)'); g.addColorStop(1, 'rgba(7,9,10,0.45)');
+      ctx.fillStyle = g; ctx.fillRect(0, 26, w, h - 26);
+    }
+    spec.addEventListener('pointermove', function (e) {
+      var r = spec.getBoundingClientRect();
+      target = 380 + 370 * Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+      if (reduceMotion) { lambda = target; draw(lambda); }
+    });
+    spec.addEventListener('pointerleave', function () { target = null; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { specVisible = en[0].isIntersecting; }).observe(spec);
+    window.addEventListener('resize', function () { draw(lambda); });
+    draw(lambda);
+    if (!reduceMotion) {
+      var t0 = performance.now();
+      (function loop(now) {
+        if (specVisible) {
+          // idle: drift slowly through green-to-red; pointer: ease toward the cursor's wavelength
+          var goal = target != null ? target : 532 + 90 * Math.sin((now - t0) / 4200);
+          lambda += (goal - lambda) * 0.08;
+          draw(lambda);
+        }
+        requestAnimationFrame(loop);
+      })(t0);
+    }
+  } else {
+    setBeam(532);
+  }
+
+  /* ---------- project preview: demo media from content/projects.json + live README ---------- */
+  var pv = $('#pv');
+  function asset(p) { return /^https?:/.test(p) ? p : BASE + String(p || '').replace(/^\//, ''); }
+  var mediaP = null;
+  function loadMedia() {
+    if (!mediaP) mediaP = fetch(BASE + 'content/projects.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    return mediaP;
+  }
+  function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
+  function cleanReadme(html, repo) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    $$('script, style, iframe, object, embed, form', doc).forEach(function (n) { n.remove(); });
+    $$('*', doc).forEach(function (n) {
+      Array.prototype.slice.call(n.attributes).forEach(function (a) { if (/^on/i.test(a.name)) n.removeAttribute(a.name); });
+    });
+    $$('img', doc).forEach(function (img) {
+      var src = img.getAttribute('src') || '';
+      if (src && !/^(https?:|data:)/.test(src)) img.setAttribute('src', 'https://raw.githubusercontent.com/' + repo + '/HEAD/' + src.replace(/^\.?\//, ''));
+      img.setAttribute('loading', 'lazy');
+    });
+    $$('a', doc).forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (h && !/^(https?:|mailto:|#)/.test(h)) a.setAttribute('href', 'https://github.com/' + repo + '/blob/HEAD/' + h.replace(/^\.?\//, ''));
+      a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener');
+    });
+    return doc.body.innerHTML;
+  }
+  var readmeCache = {};
+  function showReadme(repo, body) {
+    body.innerHTML = '<p class="pv-note">loading README from GitHub…</p>';
+    var p = readmeCache[repo] || (readmeCache[repo] = fetch('https://api.github.com/repos/' + repo + '/readme', { headers: { Accept: 'application/vnd.github.html+json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }));
+    p.then(function (html) { body.innerHTML = '<article class="pv-readme">' + cleanReadme(html, repo) + '</article>'; })
+      .catch(function () {
+        delete readmeCache[repo];
+        body.innerHTML = '<p class="pv-note">Couldn\'t load the README right now. <a href="https://github.com/' + esc(repo) + '" target="_blank" rel="noopener">Open it on GitHub ↗</a></p>';
+      });
+  }
+  function showMedia(m, body) {
+    if (m.live) { body.innerHTML = '<iframe src="' + esc(m.live) + '" title="Live demo" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>'; return; }
+    var src = asset(m.demo);
+    var cap = m.caption ? '<p class="pv-note" style="padding:12px 0 0;color:#9aa">' + esc(m.caption) + '</p>' : '';
+    body.innerHTML = '<div class="pv-media"><div>' + (/\.(mp4|webm)$/i.test(src)
+      ? '<video src="' + esc(src) + '" autoplay muted loop playsinline controls></video>'
+      : '<img src="' + esc(src) + '" alt="Demo of ' + esc(m.name || 'the project') + '">') + cap + '</div></div>';
+  }
+  var pvLast = null;
+  function openPreview(btn) {
+    var id = btn.getAttribute('data-preview'), repo = btn.getAttribute('data-repo'), name = btn.getAttribute('data-name');
+    pvLast = btn;
+    $('#pvTitle').textContent = name;
+    $('#pvOpen').href = 'https://github.com/' + repo;
+    var tabs = $('#pvTabs'), body = $('#pvBody');
+    tabs.innerHTML = ''; body.innerHTML = '';
+    pv.hidden = false; document.body.style.overflow = 'hidden';
+    $('#pvClose').focus();
+    loadMedia().then(function (list) {
+      var m = (list || []).filter(function (x) { return x && x.id === id && (x.demo || x.live); })[0];
+      var views = [];
+      if (m) { m.name = name; views.push([m.live ? 'live demo' : 'demo', function () { showMedia(m, body); if (m.live) $('#pvOpen').href = m.live; }]); }
+      views.push(['README', function () { $('#pvOpen').href = 'https://github.com/' + repo; showReadme(repo, body); }]);
+      views.forEach(function (v, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = v[0];
+        b.addEventListener('click', function () {
+          $$('button', tabs).forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+          v[1]();
+        });
+        tabs.appendChild(b);
+        if (i === 0) b.click();
+      });
+    });
+  }
+  function closePreview() {
+    if (!pv || pv.hidden) return;
+    pv.hidden = true; document.body.style.overflow = ''; $('#pvBody').innerHTML = '';
+    if (pvLast) pvLast.focus();
+  }
+  if (pv) {
+    $$('.pv-btn').forEach(function (b) { b.addEventListener('click', function () { openPreview(b); }); });
+    $('#pvClose').addEventListener('click', closePreview);
+    pv.addEventListener('click', function (e) { if (e.target === pv) closePreview(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePreview(); });
   }
 
   /* ---------- contact form (Formspree) ---------- */
