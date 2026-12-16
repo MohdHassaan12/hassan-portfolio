@@ -1,8 +1,114 @@
 {
-  "intro": "",
-  "sports": [],
-  "stats": [],
-  "journey": [],
-  "tournaments": [],
+  "intro": "Sport has been a constant for me alongside academics, mostly cricket and table tennis. I started playing cricket at home with my brothers, became a district-level school champion in 2018, represented MANUU twice in inter-university cricket, and was named Sports Topper for 2024–25. At IIT Kanpur I still play, and I'm picking up new sports.",
+  "sports": [
+    "Cricket",
+    "Table tennis",
+    "Squash",
+    "Carrom",
+    "Lawn tennis (learning)",
+    "Boxing (learning)"
+  ],
+  "stats": [
+    {
+      "value": "2018",
+      "label": "District cricket champion"
+    },
+    {
+      "value": "2×",
+      "label": "AIU South Zone cricket, for MANUU"
+    },
+    {
+      "value": "2024–25",
+      "label": "Sports Topper, MANUU"
+    },
+    {
+      "value": "6",
+      "label": "Sports played at IIT Kanpur"
+    }
+  ],
+  "journey": [
+    {
+      "years": "Childhood",
+      "level": "Home",
+      "team": "Where it started",
+      "text": "Played cricket at home with my brothers, then with friends. Cricket became my main sport early on."
+    },
+    {
+      "years": "2018",
+      "level": "School · District",
+      "team": "School cricket team, Class 9",
+      "text": "Represented my school at the district-level cricket competition and won it. The same year I also won quiz and essay-writing competitions."
+    },
+    {
+      "years": "2022 – 2026",
+      "level": "University",
+      "team": "MANUU, Hyderabad",
+      "text": "Represented the university at the AIU South Zone inter-university cricket tournament in 2023 and 2025, finished runner-up in the Gold Cricket Championship, played hostel table tennis every year, and was recognised as Sports Topper for 2024–25."
+    },
+    {
+      "years": "2026 – present",
+      "level": "Institute",
+      "team": "IIT Kanpur",
+      "text": "Still playing cricket and table tennis. Won the Hall 12 cricket tournament, play squash and carrom, and I'm learning lawn tennis and boxing."
+    }
+  ],
+  "tournaments": [
+    {
+      "year": "2026",
+      "name": "Hall 12 cricket tournament, IIT Kanpur",
+      "level": "Hall (residence) level",
+      "result": "Winner",
+      "role": ""
+    },
+    {
+      "year": "2026",
+      "name": "Hostel sports competition, MANUU · table tennis",
+      "level": "Hostel",
+      "result": "Winner",
+      "role": ""
+    },
+    {
+      "year": "2025",
+      "name": "AIU South Zone Cricket Tournament",
+      "level": "Inter-university",
+      "result": "Participated",
+      "role": "Represented MANUU"
+    },
+    {
+      "year": "2025",
+      "name": "Gold Cricket Championship, MANUU",
+      "level": "University",
+      "result": "Runner-up",
+      "role": ""
+    },
+    {
+      "year": "2025",
+      "name": "Hostel sports competition, MANUU · table tennis",
+      "level": "Hostel",
+      "result": "Runner-up",
+      "role": ""
+    },
+    {
+      "year": "2024",
+      "name": "Hostel sports competition, MANUU · table tennis",
+      "level": "Hostel",
+      "result": "Runner-up",
+      "role": ""
+    },
+    {
+      "year": "2023",
+      "name": "AIU South Zone Cricket Tournament",
+      "level": "Inter-university",
+      "result": "Participated",
+      "role": "Represented MANUU"
+    },
+    {
+      "year": "2018",
+      "name": "District-level school cricket competition",
+      "level": "District",
+      "result": "Winner",
+      "role": "School team, Class 9"
+    }
+  ],
   "photos": []
 }
