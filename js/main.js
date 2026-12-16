@@ -7,8 +7,10 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var CV = 'assets/cv/Md_Hassan_CV_IITDAD.pdf';
-  var EMAIL = 'mdhassankalim@gmail.com';
+  // Pages in sub-folders (e.g. /photonics/) set data-base="../" on <html>.
+  var BASE = document.documentElement.getAttribute('data-base') || '';
+  var CV = BASE + 'assets/cv/Md_Hassan_CV.pdf';
+  var EMAIL = 'mhassan26@iitk.ac.in';
 
   /* ---------- theme ---------- */
   function setTheme(t) {
@@ -87,6 +89,7 @@
     { label: 'research interests', hint: 'g r', run: go('research') },
     { label: 'publications', hint: 'paper under review', run: go('publications') },
     { label: 'case studies', hint: 'g p', run: go('projects') },
+    { label: 'case: TeachCheck', hint: 'video generation research', run: go('teachcheck') },
     { label: 'case: VPN traffic detection', hint: 'project', run: go('vpn') },
     { label: 'case: intrusion detection', hint: 'project', run: go('ids') },
     { label: 'case: phishing detection', hint: 'project', run: go('phishing') },
@@ -96,6 +99,7 @@
     { label: 'education', hint: 'IIT Kanpur, MANUU', run: go('education') },
     { label: 'toolbox', hint: 'languages & tools', run: go('toolbox') },
     { label: 'contact', hint: 'g c', run: go('contact') },
+    { label: BASE ? 'main page' : 'photonics page', hint: BASE ? 'AI & vision research' : 'integrated photonics', run: function () { closePalette(); window.location.href = BASE ? BASE : 'photonics/'; } },
     { label: 'open cv.pdf', hint: 'new tab', run: function () { closePalette(); window.open(CV, '_blank', 'noopener'); } },
     { label: 'copy email', hint: EMAIL, run: function () {
         var done = say('copied ' + EMAIL + ' to clipboard');
@@ -105,13 +109,13 @@
     { label: 'github', hint: 'MohdHassaan12', run: function () { closePalette(); window.open('https://github.com/MohdHassaan12', '_blank', 'noopener'); } },
     { label: 'linkedin', hint: '12mdhassan', run: function () { closePalette(); window.open('https://www.linkedin.com/in/12mdhassan', '_blank', 'noopener'); } },
     { label: 'toggle theme', hint: 't', run: function () { toggleTheme(); say('theme → ' + root.getAttribute('data-theme'))(); } },
-    { label: 'whoami', hint: '', run: say('md hassan · m.tech @ iit kanpur · ml for network security') },
+    { label: 'whoami', hint: '', run: say('md hassan · m.tech @ iit kanpur · computer vision, generative AI, photonics') },
     { label: 'help', hint: 'shortcuts', run: say('/ or ⌘K  open this palette\ng then r/p/e/c  research, projects, experience, contact\nt  toggle theme\nesc  close') }
   ];
   // Hidden commands: only match when typed in full.
   var hidden = [
     { label: 'sudo hire hassan', run: say('permission granted. next step: ' + EMAIL) },
-    { label: 'ls', run: say('readme.md  now.md  about.md  research/  work/  record/  contact.md  cv.pdf') },
+    { label: 'ls', run: say('readme.md  now.md  about.md  research/  photonics/  work/  record/  contact.md  cv.pdf') },
     { label: 'exit', run: function () { closePalette(); } }
   ];
 
