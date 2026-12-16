@@ -8,20 +8,17 @@ This portfolio is designed to highlight my technical skills, national-level qual
 
 ## ✨ Features
 
-- **Modern Responsive Design**: Fully optimized for desktop, tablet, and mobile devices.
-- **Interactive UI**: Custom cursor effects, particle animations, and reveal-on-scroll functionality.
-- **Project Showcase**: Detailed cards with modal views for research projects.
-- **National Achievements**: Special sections for GATE and UGC NET qualifications.
-- **Glassmorphism Theme**: A premium, dark-mode focused aesthetic with glass effects.
-- **Performance Optimized**: Lightweight icons (Lucide) and optimized assets.
+- **Editor-style layout**: a file-tree sidebar, a "paper" page whose tab name follows the section you're reading, and a status bar.
+- **Command palette**: press `⌘K`, `Ctrl+K` or `/` to jump to any section, copy the email, open the CV or switch theme. Type `help` for shortcuts.
+- **Keyboard shortcuts**: `g` then `r`/`p`/`e`/`c` for research, projects, experience, contact; `t` toggles the theme.
+- **Research case studies**: problem, approach, result and next steps for each main project, with an animated pipeline diagram.
+- **Light and dark themes**, responsive down to phones, and reduced motion respected.
 
 ## 🛠️ Technologies Used
 
-- **Frontend**: HTML5, CSS3 (Vanilla), JavaScript (Vanilla)
-- **Icons**: [Lucide Icons](https://lucide.dev/)
-- **Fonts**: Google Fonts (Inter, Fira Code)
-- **Animation**: CSS Keyframes and Scroll Reveal logic
-- **Other**: Particles.js (via canvas)
+- HTML, CSS and JavaScript with no frameworks or build step
+- Fonts: Source Serif 4 and JetBrains Mono (Google Fonts)
+- Contact form: Formspree
 
 ## 📁 Structure
 
