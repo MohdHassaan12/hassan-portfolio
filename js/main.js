@@ -20,7 +20,7 @@
   } catch (e) { PROFILE = PROFILE || 'research'; }
   var HOME = PROFILE === 'photonics' ? 'photonics/' : '';
   $$('a[data-profile]').forEach(function (a) { a.hidden = a.getAttribute('data-profile') !== PROFILE; });
-  $$('[data-home]').forEach(function (a) { a.setAttribute('href', BASE + HOME); });
+  $$('[data-home]').forEach(function (a) { a.setAttribute('href', BASE + HOME + (a.getAttribute('data-hash') ? '#' + a.getAttribute('data-hash') : '')); });
 
   /* ---------- theme ---------- */
   function setTheme(t) {
