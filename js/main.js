@@ -11,6 +11,17 @@
   var BASE = document.documentElement.getAttribute('data-base') || '';
   var EMAIL = 'mhassan26@iitk.ac.in';
 
+  /* ---------- profile: the research (CS) and photonics pages never link to each other.
+     Shared pages (updates, sports) show only the profile the visitor came from. ---------- */
+  var PROFILE = root.getAttribute('data-profile');
+  try {
+    if (PROFILE) localStorage.setItem('profile', PROFILE);
+    else PROFILE = localStorage.getItem('profile') || 'research';
+  } catch (e) { PROFILE = PROFILE || 'research'; }
+  var HOME = PROFILE === 'photonics' ? 'photonics/' : '';
+  $$('a[data-profile]').forEach(function (a) { a.hidden = a.getAttribute('data-profile') !== PROFILE; });
+  $$('[data-home]').forEach(function (a) { a.setAttribute('href', BASE + HOME); });
+
   /* ---------- theme ---------- */
   function setTheme(t) {
     root.setAttribute('data-theme', t);
@@ -79,7 +90,7 @@
   var selected = 0;
   var lastFocus = null;
 
-  function go(id) { return function () { closePalette(); var el = document.getElementById(id); if (!el) { window.location.href = BASE + '#' + id; return; } el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); history.replaceState(null, '', '#' + id); }; }
+  function go(id) { return function () { closePalette(); var el = document.getElementById(id); if (!el) { window.location.href = BASE + HOME + '#' + id; return; } el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); history.replaceState(null, '', '#' + id); }; }
   function page(path) { return function () { closePalette(); window.location.href = BASE + path; }; }
   function say(text) { return function () { out.textContent = text; input.value = ''; render(); input.focus(); }; }
 
@@ -100,8 +111,7 @@
     { label: 'education', hint: 'IIT Kanpur, MANUU', run: go('education') },
     { label: 'toolbox', hint: 'languages & tools', run: go('toolbox') },
     { label: 'contact', hint: 'g c', run: go('contact') },
-    { label: 'page: research', hint: 'AI & vision research', run: page('') },
-    { label: 'page: photonics', hint: 'integrated photonics', run: page('photonics/') },
+    { label: 'page: home', hint: 'main profile page', run: page(HOME) },
     { label: 'page: updates', hint: 'photos & news', run: page('updates/') },
     { label: 'page: sports', hint: 'football & athletics', run: page('sports/') },
     { label: 'copy email', hint: EMAIL, run: function () {
@@ -118,7 +128,7 @@
   // Hidden commands: only match when typed in full.
   var hidden = [
     { label: 'sudo hire hassan', run: say('permission granted. next step: ' + EMAIL) },
-    { label: 'ls', run: say('research/  photonics/  updates/  sports/') },
+    { label: 'ls', run: say('profile/  updates/  sports/') },
     { label: 'exit', run: function () { closePalette(); } }
   ];
 
