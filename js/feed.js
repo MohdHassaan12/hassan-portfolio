@@ -128,12 +128,12 @@
       tours.sort(function (a, b) { return String(b.year || '').localeCompare(String(a.year || '')); });
       function cls(r) { r = String(r || '').toLowerCase(); return r.indexOf('winner') === 0 ? 'won' : r.indexOf('runner') === 0 ? 'runner' : 'other'; }
       $('#sportTournaments').innerHTML = tours.length
-        ? '<table class="ledger"><thead><tr><th>Year</th><th>Tournament</th><th>Result</th><th>Role</th></tr></thead><tbody>' +
+        ? '<table class="ledger"><thead><tr><th>Year</th><th>Tournament</th><th>Result</th><th>Played for</th></tr></thead><tbody>' +
           tours.map(function (t) {
             return '<tr><td>' + esc(t.year) + '</td><td>' + esc(t.name) + (t.level ? '<br><span class="mono k">' + esc(t.level) + '</span>' : '') + '</td><td>' +
               (t.result ? '<span class="result ' + cls(t.result) + '">' + esc(t.result) + '</span>' : '') + '</td><td>' + esc(t.role) + '</td></tr>';
           }).join('') + '</tbody></table>'
-        : '<div class="empty">Coming soon: tournaments, results and roles.</div>';
+        : '<div class="empty">Coming soon: tournaments and results.</div>';
 
       var photos = photosOf(d.photos);
       var grid = $('#sportPhotos');
