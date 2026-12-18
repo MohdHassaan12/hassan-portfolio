@@ -9,7 +9,6 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Pages in sub-folders (e.g. /photonics/) set data-base="../" on <html>.
   var BASE = document.documentElement.getAttribute('data-base') || '';
-  var CV = BASE + 'assets/cv/Md_Hassan_CV.pdf';
   var EMAIL = 'mhassan26@iitk.ac.in';
 
   /* ---------- theme ---------- */
@@ -105,7 +104,6 @@
     { label: 'page: photonics', hint: 'integrated photonics', run: page('photonics/') },
     { label: 'page: updates', hint: 'photos & news', run: page('updates/') },
     { label: 'page: sports', hint: 'football & athletics', run: page('sports/') },
-    { label: 'open cv.pdf', hint: 'new tab', run: function () { closePalette(); window.open(CV, '_blank', 'noopener'); } },
     { label: 'copy email', hint: EMAIL, run: function () {
         var done = say('copied ' + EMAIL + ' to clipboard');
         if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(done, say(EMAIL));
@@ -120,7 +118,7 @@
   // Hidden commands: only match when typed in full.
   var hidden = [
     { label: 'sudo hire hassan', run: say('permission granted. next step: ' + EMAIL) },
-    { label: 'ls', run: say('research/  photonics/  updates/  sports/  cv.pdf') },
+    { label: 'ls', run: say('research/  photonics/  updates/  sports/') },
     { label: 'exit', run: function () { closePalette(); } }
   ];
 

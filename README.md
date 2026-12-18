@@ -27,7 +27,7 @@ This portfolio is designed to highlight my technical skills, national-level qual
 ├── js/               # JavaScript logic (main interaction, particle engine)
 ├── assets/
 │   ├── images/       # Project thumbnails and profile photo
-│   └── cv/           # Downloadable CV
+
 └── index.html        # Main entry point
 ```
 
