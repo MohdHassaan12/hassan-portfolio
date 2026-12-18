@@ -60,7 +60,7 @@ content:
             type: select
             options:
               values: [Winner, Runner-up, Semi-final, Participated, Other]
-          - { name: role, label: Your role, type: string, description: "e.g. Captain, Striker, Best player" }
+          - { name: role, label: Played for, type: string, description: "Team or institution, e.g. MANUU, Hall 12, school name" }
       - { name: photos, label: Photos, type: image, list: true }
 
   - name: projects
