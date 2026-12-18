@@ -80,6 +80,8 @@ kbd {
 .brand { color: #e8ece9; text-decoration: none; font-weight: 500; }
 .brand-mark { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--beam, #7fd1b4); box-shadow: 0 0 10px var(--beam, #7fd1b4); vertical-align: 1px; }
 .topbar-link { color: #7fd1b4; }
+.topbar-mid a.nav-contact { margin-left: 10px; position: relative; }
+.topbar-mid a.nav-contact::before { content: ""; position: absolute; left: -7px; top: 25%; bottom: 25%; border-left: 1px solid rgba(255,255,255,0.18); }
 .topbar-mid { display: flex; gap: 4px; margin: 0; font-size: 12px; }
 .topbar-mid a { color: var(--chrome-dim); text-decoration: none; padding: 4px 10px; border-radius: 5px; }
 .topbar-mid a:hover { color: #fff; }
