@@ -17,10 +17,9 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <script>
-    // Apply the saved theme before paint so the page doesn't flash.
+    // Apply the saved theme before paint; default to light on first visit.
     (function () {
-      var t = localStorage.getItem('theme');
-      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('theme') || 'light';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
@@ -64,7 +63,6 @@
         <div class="tree-group">
           <p class="tree-dir">Research</p>
           <a href="#research" data-file="Research interests">Research interests</a>
-          <a href="#teachcheck" data-file="TeachCheck" class="sub">TeachCheck</a>
           <a href="#publications" data-file="Publications">Publications</a>
         </div>
         <div class="tree-group">
@@ -166,7 +164,7 @@
               At IIT Kanpur my focus is deep learning, generative AI and photonics. My research has moved to computer vision: TeachCheck evaluates whether generated teaching videos teach, and I am now building a soccer video question-answering system. In parallel, photonics coursework has drawn me to optical hardware for AI.
             </p>
             <p>
-              Outside the coursework, I was a founding member of MANUU's entrepreneurship cell, did a summer program on drones, CubeSats and remote sensing with India Space Lab,
+              Outside the coursework, I was a founding member of MANUU's Entrepreneurship Cell, did a summer program on drones, CubeSats and remote sensing with India Space Lab,
               and spent a year designing social posts and presentations for Skillship. Away from the desk I play cricket and table tennis: I represented MANUU twice at inter-university cricket and was its Sports Topper for 2024–25. <a href="sports/">More on the sports page.</a>
             </p>
           </div>
@@ -212,7 +210,7 @@
           <p class="intro">Four projects, each written up as the problem, what I did, what came out of it, and what I would do next.</p>
 
           <!-- TeachCheck -->
-          <article class="case" id="teachcheck" data-file="TeachCheck">
+          <article class="case" id="teachcheck">
             <p class="mono k">Jul – Nov 2026 · research project · video generation &amp; multimodal evaluation</p>
             <h3>TeachCheck: does a generated teaching video actually teach?</h3>
             <dl class="case-grid">
@@ -223,7 +221,7 @@
               <dt>Benchmark</dt>
               <dd><strong>NOVEL-12</strong>: 12 previously unseen mathematical concepts and 96 held-out questions, to test whether videos teach genuinely new ideas.</dd>
             </dl>
-            <p class="case-links mono"><button type="button" class="pv-btn mono" data-preview="teachcheck" data-repo="MohdHassaan12/Code2Video" data-name="TeachCheck">▶ preview</button><a href="https://github.com/MohdHassaan12/Code2Video" target="_blank" rel="noopener">source on GitHub ↗</a></p>
+            <p class="case-links mono"><button type="button" class="pv-btn mono" data-preview="teachcheck" data-repo="MohdHassaan12/Code2Video" data-name="TeachCheck">▶ preview</button><a href="https://github.com/MohdHassaan12/Code2Video" target="_blank" rel="noopener">source on GitHub ↗</a> <span class="k">(repo: Code2Video)</span></p>
           </article>
 
           <!-- VPN -->
@@ -361,11 +359,11 @@
           <table class="ledger">
             <thead><tr><th>Exam</th><th>Paper</th><th>Organised by</th></tr></thead>
             <tbody>
-              <tr><td>GATE 2026</td><td>Computer Science (CS)</td><td>IIT Guwahati</td></tr>
-              <tr><td>GATE 2026</td><td>Data Science &amp; AI (DA)</td><td>IIT Guwahati</td></tr>
-              <tr><td>GATE 2025</td><td>Computer Science (CS)</td><td>IIT Roorkee</td></tr>
-              <tr><td>UGC NET Jun 2026</td><td>Computer Science &amp; Applications</td><td>NTA, for the University Grants Commission</td></tr>
-              <tr><td>UGC NET Dec 2025</td><td>Computer Science &amp; Applications</td><td>NTA, for the University Grants Commission</td></tr>
+              <tr><td>GATE 2026</td><td>Computer Science (CS)</td><td data-label="Organised by">IIT Guwahati</td></tr>
+              <tr><td>GATE 2026</td><td>Data Science &amp; AI (DA)</td><td data-label="Organised by">IIT Guwahati</td></tr>
+              <tr><td>GATE 2025</td><td>Computer Science (CS)</td><td data-label="Organised by">IIT Roorkee</td></tr>
+              <tr><td>UGC NET Jun 2026</td><td>Computer Science &amp; Applications</td><td data-label="Organised by">NTA, for the University Grants Commission</td></tr>
+              <tr><td>UGC NET Dec 2025</td><td>Computer Science &amp; Applications</td><td data-label="Organised by">NTA, for the University Grants Commission</td></tr>
             </tbody>
           </table>
         </section>
@@ -409,7 +407,7 @@
             <a href="https://github.com/MohdHassaan12" target="_blank" rel="noopener">GitHub</a> · Kanpur, India
           </p>
 
-          <details class="msg">
+          <details class="msg" open>
             <summary class="mono">or leave a message here</summary>
             <form id="contactForm" class="form" novalidate>
               <label>Name<input id="name" name="name" autocomplete="name" required minlength="2" /></label>

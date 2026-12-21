@@ -103,5 +103,50 @@
       "role": "Hadi Hashmi School"
     }
   ],
-  "photos": []
+  "heroPhoto": {
+    "src": "assets/images/sports/sports-hero-trophy.jpg",
+    "meta": "IIT Kanpur · 2026",
+    "title": "Hall 12 Cricket Tournament winner",
+    "alt": "Md Hassan kissing the Hall 12 Cricket Tournament trophy at IIT Kanpur at sunset"
+  },
+  "photos": [
+    "assets/images/sports/sports-aiu-jerseys.jpg",
+    "assets/images/sports/sports-iitk-team.jpg",
+    "assets/images/sports/sports-manuu-tracksuit.jpg",
+    "assets/images/sports/sports-manuu-whites.jpg",
+    "assets/images/sports/sports-manuu-trophies.jpg"
+  ],
+  "photoDetails": {
+    "assets/images/sports/sports-aiu-jerseys.jpg": {
+      "meta": "AIU South Zone · Jan 2025",
+      "title": "Jersey #21 — HASSAN",
+      "alt": "Back view spotlight on Md Hassan wearing jersey number 21 in white cricket kit at sunrise, teammates softly out of focus",
+      "wide": true,
+      "pos": "50% 45%"
+    },
+    "assets/images/sports/sports-iitk-team.jpg": {
+      "meta": "IIT Kanpur · 2026",
+      "title": "Hall 12 Cricket Tournament trophy",
+      "alt": "Portrait of Md Hassan seated beside the Hall 12 Cricket Tournament trophy at IIT Kanpur, background softly blurred",
+      "pos": "50% 35%"
+    },
+    "assets/images/sports/sports-manuu-tracksuit.jpg": {
+      "meta": "MANUU · Official kit",
+      "title": "Representing the university squad",
+      "alt": "Md Hassan seated in official navy, red, and white MANUU cricket team tracksuit, surroundings softly out of focus",
+      "pos": "50% 42%"
+    },
+    "assets/images/sports/sports-manuu-whites.jpg": {
+      "meta": "AIU South Zone · 2025",
+      "title": "Match day in cricket whites",
+      "alt": "Md Hassan kneeling in white cricket kit holding a bat on the ground, teammates softly out of focus",
+      "pos": "50% 38%"
+    },
+    "assets/images/sports/sports-manuu-trophies.jpg": {
+      "meta": "MANUU · Hyderabad",
+      "title": "Cricket trophies and medals",
+      "alt": "Md Hassan seated in cricket whites next to tournament trophies and plaques, background softly blurred",
+      "pos": "50% 42%"
+    }
+  }
 }

@@ -16,11 +16,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/sports.css" />
   <script>
-    // Apply the saved theme before paint so the page doesn't flash.
+    // Apply the saved theme before paint; default to light on first visit.
     (function () {
-      var t = localStorage.getItem('theme');
-      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('theme') || 'light';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
@@ -57,58 +57,68 @@
             <nav class="tree mono" aria-label="Sections">
         <div class="tree-group">
           <p class="tree-dir">Start</p>
-          <a href="#sport-top" data-file="Sports profile">Sports profile</a>
+          <a href="#sport-top" data-file="Overview">Overview</a>
         </div>
         <div class="tree-group">
           <p class="tree-dir">Sports</p>
-          <a href="#journey" data-file="Journey">Journey</a>
-          <a href="#tournaments" data-file="Tournaments">Tournaments</a>
-          <a href="#gallery" data-file="Photos">Photos</a>
+          <a href="#gallery" data-file="Gallery">Gallery</a>
+          <a href="#background" data-file="Background">Background</a>
+          <a href="#participation" data-file="Participation">Participation</a>
         </div>
         <div class="tree-group">
           <p class="tree-dir">Contact</p>
-          <a href="../#contact" data-home data-hash="contact">Get in touch</a>
+          <a href="../#contact" data-home data-hash="contact">Contact</a>
         </div>
       </nav>
     </aside>
 
-    <!-- ============ EDITOR PANE ============ -->
-    <div class="pane">
+    <!-- ============ EDITOR PANE (SCOPED TO /sports) ============ -->
+    <div class="pane sports-pane" id="sportsPane">
       <div class="tabbar mono">
-        <span class="tab"><span id="tabName">Sports profile</span></span>
+        <span class="tab"><span id="tabName">Overview</span></span>
         <span class="tab-meta" id="tabMeta"></span>
       </div>
 
-      <main class="page" id="main">
+      <main class="page sports-page" id="main">
 
-        <section id="sport-top" class="page-head" data-file="Sports profile">
-          <p class="meta mono">Sports · alongside the research</p>
-          <h1>On the pitch</h1>
-          <div class="pitch-line" aria-hidden="true"></div>
-          <p class="lede" id="sportIntro"></p>
-          <div class="stats" id="sportStats"></div>
+        <!-- 1. OVERVIEW -->
+        <section id="sport-top" class="page-head" data-file="Overview">
+          <div class="sp-hero">
+            <div class="sp-hero-copy">
+              <p class="sp-eyebrow" id="spEyebrow">Outside research</p>
+              <h1 id="spTitle">Sports</h1>
+              <p class="sp-subtitle" id="spSubtitle"></p>
+              <dl class="sp-summary" id="spSummary"></dl>
+            </div>
+            <figure class="sp-hero-figure" id="spHeroFigure"></figure>
+          </div>
         </section>
 
-        <section id="journey" class="block" data-file="Journey">
-          <h2>Journey</h2>
-          <ol class="timeline" id="sportJourney"></ol>
+        <!-- 2. SKETCH GALLERY -->
+        <section id="gallery" class="block" data-file="Gallery">
+          <h2>Gallery</h2>
+          <p class="sp-section-note" id="spGalleryNote"></p>
+          <div class="sp-gallery" id="spGallery"></div>
         </section>
 
-        <section id="tournaments" class="block" data-file="Tournaments">
-          <h2>Tournaments</h2>
-          <div id="sportTournaments"></div>
-          <p class="also">AIU is the Association of Indian Universities, which organises India's inter-university sports championships.</p>
+        <!-- 3. BACKGROUND -->
+        <section id="background" class="block" data-file="Background">
+          <h2>Background</h2>
+          <ol class="timeline" id="spBackground"></ol>
         </section>
 
-        <section id="gallery" class="block" data-file="Photos">
-          <h2>Photos</h2>
-          <div class="feed" id="sportPhotos"></div>
+        <!-- 4. PARTICIPATION -->
+        <section id="participation" class="block" data-file="Participation">
+          <h2>Participation</h2>
+          <div id="spParticipation"></div>
+          <p class="also">AIU is the Association of Indian Universities, which organises India's inter-university sports events.</p>
         </section>
-        <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+
+        <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Sketch viewer" hidden>
           <button type="button" class="lb-x" aria-label="Close">✕</button>
-          <button type="button" class="lb-prev" aria-label="Previous photo">‹</button>
+          <button type="button" class="lb-prev" aria-label="Previous sketch">‹</button>
           <figure><img alt="" /><p></p></figure>
-          <button type="button" class="lb-next" aria-label="Next photo">›</button>
+          <button type="button" class="lb-next" aria-label="Next sketch">›</button>
         </div>
 
         <footer class="foot mono">
@@ -142,6 +152,7 @@
   </div>
 
   <script src="../js/main.js"></script>
-  <script src="../js/feed.js"></script>
+  <script src="../js/sports-data.js"></script>
+  <script src="../js/sports.js"></script>
 </body>
 </html>

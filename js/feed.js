@@ -19,10 +19,6 @@
     if (isNaN(d)) return esc(s || '');
     return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   }
-  var HOWTO = '<details class="howto"><summary>how to add one</summary><ol>' +
-    '<li>Go to <a href="https://app.pagescms.org" target="_blank" rel="noopener">app.pagescms.org</a> and sign in with GitHub.</li>' +
-    '<li>Open <code>hassan-portfolio</code>, choose the section in the left menu, and fill in the form. Photos upload from your phone or laptop.</li>' +
-    '<li>Press Save. The site updates by itself within a minute or two.</li></ol></details>';
 
   /* ---------- lightbox ---------- */
   var lb = $('#lightbox'), lbList = [], lbIdx = 0, lbLast = null;
@@ -67,7 +63,7 @@
       posts = (Array.isArray(posts) ? posts : []).filter(function (p) { return p && (p.title || p.text); });
       posts.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
       if (!posts.length) {
-        feed.outerHTML = '<div class="empty">No updates yet. The first photos and notes will appear here.' + HOWTO + '</div>';
+        feed.outerHTML = '<div class="empty">No updates yet. The first photos and notes will appear here.</div>';
         return;
       }
       var tags = ['All'];
@@ -91,6 +87,7 @@
         });
       }
       if (tags.length > 2) {
+        filters.hidden = false;
         tags.forEach(function (t, i) {
           var b = document.createElement('button');
           b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', String(i === 0));
@@ -131,19 +128,70 @@
         ? '<table class="ledger"><thead><tr><th>Year</th><th>Tournament</th><th>Result</th><th>Played for</th></tr></thead><tbody>' +
           tours.map(function (t) {
             return '<tr><td>' + esc(t.year) + '</td><td>' + esc(t.name) + (t.level ? '<br><span class="mono k">' + esc(t.level) + '</span>' : '') + '</td><td>' +
-              (t.result ? '<span class="result ' + cls(t.result) + '">' + esc(t.result) + '</span>' : '') + '</td><td>' + esc(t.role) + '</td></tr>';
+              (t.result ? '<span class="result ' + cls(t.result) + '">' + esc(t.result) + '</span>' : '') + '</td><td data-label="Played for">' + esc(t.role) + '</td></tr>';
           }).join('') + '</tbody></table>'
         : '<div class="empty">Coming soon: tournaments and results.</div>';
 
+      var details = d.photoDetails || {};
+      var hero = d.heroPhoto && d.heroPhoto.src ? d.heroPhoto : null;
       var photos = photosOf(d.photos);
+      var lbItems = [];
+      if (hero) {
+        lbItems.push({
+          src: hero.src,
+          caption: (hero.title || '') + (hero.meta ? '  ·  ' + hero.meta : '')
+        });
+      }
+      var galleryItems = photos.map(function (p) {
+        var src = typeof p === 'string' ? p : (p && p.src ? p.src : '');
+        var info = (typeof p === 'object' && p) ? p : (details[src] || {});
+        var title = info.title || info.caption || '';
+        var meta = info.meta || '';
+        var cap = title && meta ? title + '  ·  ' + meta : (title || meta || '');
+        return {
+          src: src,
+          title: title,
+          meta: meta,
+          alt: info.alt || title || 'Sports photo',
+          wide: Boolean(info.wide),
+          ratio: info.ratio || '',
+          pos: info.pos || '50% 35%',
+          caption: cap
+        };
+      }).filter(function (it) { return Boolean(it.src); });
+      galleryItems.forEach(function (it) { lbItems.push({ src: it.src, caption: it.caption }); });
+
+      var heroEl = $('#sportHeroPhoto');
+      if (hero && heroEl) {
+        heroEl.hidden = false;
+        heroEl.innerHTML =
+          '<button type="button" class="sport-hero-btn" aria-label="View photo: ' + esc(hero.title || 'Sports highlight') + '">' +
+            '<img src="' + esc(asset(hero.src)) + '" alt="' + esc(hero.alt || hero.title || 'Sports photo') + '" fetchpriority="high" />' +
+          '</button>' +
+          ((hero.meta || hero.title)
+            ? '<figcaption>' + (hero.meta ? '<span class="mono">' + esc(hero.meta) + '</span>' : '') + esc(hero.title || '') + '</figcaption>'
+            : '');
+        $('.sport-hero-btn', heroEl).addEventListener('click', function () { lbOpen(lbItems, 0); });
+      }
+
       var grid = $('#sportPhotos');
-      if (!photos.length) { grid.outerHTML = '<div class="empty">Photos coming soon.' + HOWTO + '</div>'; return; }
-      var list = photos.map(function (p) { return { src: p, caption: '' }; });
-      photos.forEach(function (p, i) {
-        var el = document.createElement('div');
-        el.className = 'post';
-        el.innerHTML = '<div class="post-photos" tabindex="0" role="button" aria-label="View photo"><img src="' + esc(asset(p)) + '" alt="Sports photo" loading="lazy"></div>';
-        $('.post-photos', el).addEventListener('click', function () { lbOpen(list, i); });
+      if (!galleryItems.length) { grid.outerHTML = '<div class="empty">Photos coming soon.</div>'; return; }
+      var lbOffset = hero ? 1 : 0;
+      galleryItems.forEach(function (it, i) {
+        var el = document.createElement('figure');
+        el.className = 'sport-card' + (it.wide ? ' wide' : '');
+        var styleAttr = it.ratio ? ' style="aspect-ratio:' + esc(it.ratio) + '"' : '';
+        el.innerHTML =
+          '<button type="button" class="sport-card-media"' + styleAttr + ' aria-label="View photo: ' + esc(it.title || 'Sports photo') + '">' +
+            '<img src="' + esc(asset(it.src)) + '" alt="' + esc(it.alt) + '" loading="lazy" style="object-position:' + esc(it.pos) + '" />' +
+          '</button>' +
+          ((it.meta || it.title)
+            ? '<figcaption>' +
+                (it.meta ? '<p class="sport-card-meta mono">' + esc(it.meta) + '</p>' : '') +
+                (it.title ? '<p class="sport-card-title">' + esc(it.title) + '</p>' : '') +
+              '</figcaption>'
+            : '');
+        $('.sport-card-media', el).addEventListener('click', function () { lbOpen(lbItems, lbOffset + i); });
         grid.appendChild(el);
       });
     });

@@ -42,45 +42,67 @@
   });
   $$('.tree a').forEach(function (a) { a.addEventListener('click', closeMenu); });
 
-  /* ---------- scroll spy: tab name + active file ---------- */
+  /* ---------- scroll spy + gentle reveal ---------- */
   var sections = $$('main [data-file]');
   var tabName = $('#tabName');
   var links = $$('.tree a[href^="#"]');
+  var activeId = null;
   function setActive(id, file) {
+    if (id === activeId) return;
+    activeId = id;
     if (tabName) tabName.textContent = file;
     links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
   }
-  if ('IntersectionObserver' in window) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting && window.scrollY >= 60) setActive(e.target.id, e.target.getAttribute('data-file'));
-      });
-    }, { rootMargin: '-30% 0px -60% 0px' });
-    sections.forEach(function (s) { spy.observe(s); });
+  var revealEls = (!reduceMotion && 'IntersectionObserver' in window) ? $$('.block, .case') : [];
+  if (revealEls.length) {
+    revealEls.forEach(function (el) { el.classList.add('reveal'); });
   }
-  if (sections[0]) setActive(sections[0].id, sections[0].getAttribute('data-file'));
-
-  var pos = $('#scrollPos');
-  function onScroll() {
+  function syncScroll() {
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var p = max > 0 ? Math.round((window.scrollY / max) * 100) : 0;
-    pos.textContent = p + '%';
-    if (window.scrollY < 60 && sections[0]) setActive(sections[0].id, sections[0].getAttribute('data-file'));
+    pos.textContent = Math.max(0, Math.min(100, p)) + '%';
+
+    // Reveal any element already at or above the viewport (handles fast jumps).
+    if (revealEls.length) {
+      var cutoff = window.innerHeight * 0.96;
+      for (var r = revealEls.length - 1; r >= 0; r--) {
+        if (revealEls[r].getBoundingClientRect().top <= cutoff) {
+          revealEls[r].classList.add('in');
+          revealEls.splice(r, 1);
+        }
+      }
+    }
+
+    // Active section based on scroll position + bottom-of-page fallback.
+    if (!sections.length) return;
+    if (window.scrollY < 60) {
+      setActive(sections[0].id, sections[0].getAttribute('data-file'));
+      return;
+    }
+    if (max > 0 && window.scrollY >= max - 4) {
+      var last = sections[sections.length - 1];
+      setActive(last.id, last.getAttribute('data-file'));
+      return;
+    }
+    var marker = Math.max(120, window.innerHeight * 0.35);
+    var cur = sections[0];
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= marker) cur = sections[i];
+    }
+    setActive(cur.id, cur.getAttribute('data-file'));
+  }
+
+  var pos = $('#scrollPos');
+  var scrollTick = false;
+  function onScroll() {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(function () { scrollTick = false; syncScroll(); });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* ---------- gentle reveal ---------- */
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    var revealEls = $$('.block, .case');
-    revealEls.forEach(function (el) { el.classList.add('reveal'); });
-    var rv = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    revealEls.forEach(function (el) { rv.observe(el); });
-  }
+  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('hashchange', function () { setTimeout(syncScroll, 60); });
+  syncScroll();
 
   /* ---------- command palette ---------- */
   var palette = $('#palette');
@@ -113,7 +135,7 @@
     { label: 'contact', hint: 'g c', run: go('contact') },
     { label: 'page: home', hint: 'main profile page', run: page(HOME) },
     { label: 'page: updates', hint: 'photos & news', run: page('updates/') },
-    { label: 'page: sports', hint: 'football & athletics', run: page('sports/') },
+    { label: 'page: sports', hint: 'cricket, table tennis & more', run: page('sports/') },
     { label: 'copy email', hint: EMAIL, run: function () {
         var done = say('copied ' + EMAIL + ' to clipboard');
         if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(done, say(EMAIL));
@@ -285,13 +307,42 @@
     return doc.body.innerHTML;
   }
   var readmeCache = {};
-  function showReadme(repo, body) {
+  var pvToken = 0;
+  var pvAbort = null;
+  var README_STORE_PREFIX = 'gh-readme:v1:';
+  function readStoredReadme(repo) {
+    try { return sessionStorage.getItem(README_STORE_PREFIX + repo); } catch (e) { return null; }
+  }
+  function writeStoredReadme(repo, html) {
+    try { sessionStorage.setItem(README_STORE_PREFIX + repo, html); } catch (e) {}
+  }
+  function showReadme(repo, body, token) {
+    if (token !== pvToken) return;
+    if (pvAbort) { pvAbort.abort(); pvAbort = null; }
+    var cached = readmeCache[repo] || readStoredReadme(repo);
+    if (cached) {
+      readmeCache[repo] = cached;
+      body.innerHTML = '<article class="pv-readme">' + cleanReadme(cached, repo) + '</article>';
+      return;
+    }
     body.innerHTML = '<p class="pv-note">loading README from GitHub…</p>';
-    var p = readmeCache[repo] || (readmeCache[repo] = fetch('https://api.github.com/repos/' + repo + '/readme', { headers: { Accept: 'application/vnd.github.html+json' } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }));
-    p.then(function (html) { body.innerHTML = '<article class="pv-readme">' + cleanReadme(html, repo) + '</article>'; })
-      .catch(function () {
-        delete readmeCache[repo];
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    pvAbort = ctrl;
+    fetch('https://api.github.com/repos/' + repo + '/readme', {
+      headers: { Accept: 'application/vnd.github.html+json' },
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        if (pvAbort === ctrl) pvAbort = null;
+        readmeCache[repo] = html;
+        writeStoredReadme(repo, html);
+        if (token !== pvToken) return;
+        body.innerHTML = '<article class="pv-readme">' + cleanReadme(html, repo) + '</article>';
+      })
+      .catch(function (err) {
+        if (pvAbort === ctrl) pvAbort = null;
+        if ((err && err.name === 'AbortError') || token !== pvToken) return;
         body.innerHTML = '<p class="pv-note">Couldn\'t load the README right now. <a href="https://github.com/' + esc(repo) + '" target="_blank" rel="noopener">Open it on GitHub ↗</a></p>';
       });
   }
@@ -306,6 +357,8 @@
   var pvLast = null;
   function openPreview(btn) {
     var id = btn.getAttribute('data-preview'), repo = btn.getAttribute('data-repo'), name = btn.getAttribute('data-name');
+    var token = ++pvToken;
+    if (pvAbort) { pvAbort.abort(); pvAbort = null; }
     pvLast = btn;
     $('#pvTitle').textContent = name;
     $('#pvOpen').href = 'https://github.com/' + repo;
@@ -314,10 +367,11 @@
     pv.hidden = false; document.body.style.overflow = 'hidden';
     $('#pvClose').focus();
     loadMedia().then(function (list) {
+      if (token !== pvToken) return;
       var m = (list || []).filter(function (x) { return x && x.id === id && (x.demo || x.live); })[0];
       var views = [];
-      if (m) { m.name = name; views.push([m.live ? 'live demo' : 'demo', function () { showMedia(m, body); if (m.live) $('#pvOpen').href = m.live; }]); }
-      views.push(['README', function () { $('#pvOpen').href = 'https://github.com/' + repo; showReadme(repo, body); }]);
+      if (m) { m.name = name; views.push([m.live ? 'live demo' : 'demo', function () { if (pvAbort) { pvAbort.abort(); pvAbort = null; } showMedia(m, body); if (m.live) $('#pvOpen').href = m.live; }]); }
+      views.push(['README', function () { $('#pvOpen').href = 'https://github.com/' + repo; showReadme(repo, body, token); }]);
       views.forEach(function (v, i) {
         var b = document.createElement('button');
         b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = v[0];
@@ -332,7 +386,9 @@
   }
   function closePreview() {
     if (!pv || pv.hidden) return;
-    pv.hidden = true; document.body.style.overflow = ''; $('#pvBody').innerHTML = '';
+    pvToken++;
+    if (pvAbort) { pvAbort.abort(); pvAbort = null; }
+    pv.hidden = true; document.body.style.overflow = ''; $('#pvTabs').innerHTML = ''; $('#pvBody').innerHTML = '';
     if (pvLast) pvLast.focus();
   }
   if (pv) {

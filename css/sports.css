@@ -1,0 +1,471 @@
+/* ==========================================================================
+   /sports · Native Portfolio Theme (Light & Dark) + Scroll Choreography
+   Strictly scoped inside .sports-pane; inherits global CSS variables from
+   css/style.css (--bg, --paper, --ink, --ink-2, --ink-3, --rule, --accent).
+   Zero global overrides, zero impact on Research, Photonics, or Updates.
+   ========================================================================== */
+
+/* Match the tabbar edge cleanly with an animated reading-progress track */
+.sports-pane .tabbar {
+  align-items: flex-end;
+}
+
+.sports-pane .tabbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--sp-progress, 0));
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.sports-pane .tab-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 5px;
+}
+
+/* Docked mini hero avatar that glides into the sticky tabbar after scroll */
+.sports-pane .sp-tab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 9px 2px 2px;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(6px) scale(0.94);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, color 0.16s ease;
+}
+
+.sports-pane .sp-tab-chip.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.sports-pane .sp-tab-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sports-pane .sp-tab-chip-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-block;
+  flex: none;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.sports-pane .sp-tab-chip-thumb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+
+/* Sketch ink adaptation: multiply cleanly onto warm paper in light mode,
+   and keep positive natural faces on a soft matte parchment plate in dark mode */
+.sports-pane .sp-sketch-img {
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .sports-pane .sp-hero-btn,
+[data-theme="dark"] .sports-pane .sk-frame,
+[data-theme="dark"] .sports-pane .sp-tab-chip-thumb {
+  background: #e3dfd5;
+}
+
+[data-theme="dark"] .sports-pane .sp-sketch-img {
+  filter: brightness(0.92) contrast(1.04) saturate(0.95);
+  mix-blend-mode: multiply;
+}
+
+/* ==========================================================================
+   Overview Hero + Scroll-Moving Portrait Sketch
+   ========================================================================== */
+
+.sports-pane .sp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 238px;
+  gap: 36px;
+  align-items: center;
+}
+
+.sports-pane .sp-hero-copy {
+  min-width: 0;
+}
+
+.sports-pane .sp-eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.sports-pane .sp-hero-copy h1 {
+  margin: 0 0 12px;
+}
+
+.sports-pane .sp-subtitle {
+  margin: 0 0 22px;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 48ch;
+}
+
+/* Compact 3-column summary strip using site hairline tokens */
+.sports-pane .sp-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.sports-pane .sp-summary-item {
+  padding: 12px 14px;
+  border-right: 1px solid var(--rule);
+}
+
+.sports-pane .sp-summary-item:first-child {
+  padding-left: 0;
+}
+
+.sports-pane .sp-summary-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.sports-pane .sp-summary dt {
+  margin: 0 0 4px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.sports-pane .sp-summary dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Hero figure driven smoothly by scroll transform */
+.sports-pane .sp-hero-figure {
+  margin: 0;
+  will-change: transform, opacity;
+  transform: translate3d(0, var(--hero-y, 0px), 0) scale(var(--hero-scale, 1));
+  opacity: var(--hero-opacity, 1);
+  transform-origin: center top;
+}
+
+.sports-pane .sp-hero-btn {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--paper);
+  aspect-ratio: 3 / 4;
+  cursor: zoom-in;
+  transition: border-color 0.18s ease;
+}
+
+.sports-pane .sp-hero-btn:hover {
+  border-color: var(--accent);
+}
+
+.sports-pane .sp-hero-btn img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.sports-pane .sp-hero-figure figcaption {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Gallery (Balanced 6-column Editorial Grid)
+   ========================================================================== */
+
+.sports-pane .sp-section-note {
+  margin: -10px 0 20px;
+  font-size: 0.96rem;
+  color: var(--ink-3);
+}
+
+.sports-pane .sp-gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+
+.sports-pane .sk-plate {
+  margin: 0;
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--paper);
+  transition: border-color 0.18s ease, opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sports-pane .sk-plate.is-wide {
+  grid-column: span 6;
+}
+
+.sports-pane .sk-plate.is-third {
+  grid-column: span 2;
+}
+
+.sports-pane .sk-plate:hover {
+  border-color: var(--accent);
+}
+
+/* Scroll-triggered entrance for cards below the fold */
+.sports-pane .sk-plate.sp-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.sports-pane .sk-plate.sp-reveal.in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.sports-pane .sk-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  aspect-ratio: var(--sk-ratio, 4 / 3);
+  overflow: hidden;
+  background: var(--paper);
+  cursor: zoom-in;
+}
+
+.sports-pane .sk-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: var(--sk-pos, 50% 45%);
+  transition: transform 0.35s ease;
+}
+
+.sports-pane .sk-plate.is-wide .sk-frame img {
+  transform: scale(1.02) translate3d(0, var(--parallax-y, 0px), 0);
+  transition: none;
+  will-change: transform;
+}
+
+.sports-pane .sk-plate:not(.is-wide):hover .sk-frame img {
+  transform: scale(1.025);
+}
+
+.sports-pane .sk-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 11px 13px 12px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.sports-pane .sk-plate.is-third .sk-meta {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sports-pane .sk-caption {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.sports-pane .sk-date {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Lightbox keeps positive sketches comfortable to view in both light & dark modes */
+.sports-pane .lightbox img {
+  background: #f7f5ef;
+  border: 1px solid var(--rule);
+}
+
+[data-theme="dark"] .sports-pane .lightbox img {
+  background: #e3dfd5;
+  filter: brightness(0.92) contrast(1.04) saturate(0.95);
+}
+
+/* ==========================================================================
+   Participation Table (Plain, Matches Site Ledger)
+   ========================================================================== */
+
+.sports-pane .sp-outcome {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.sports-pane .ledger td:first-child {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.sports-pane .ledger td[data-label="Team"] {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sports-pane .sp-hero-figure {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .sports-pane .sk-plate.sp-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .sports-pane .sk-plate.is-wide .sk-frame img {
+    transform: none !important;
+  }
+
+  .sports-pane .sp-tab-chip {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 1020px) {
+  .sports-pane .sp-hero {
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 26px;
+  }
+
+  .sports-pane .sp-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .sports-pane .sp-summary-item,
+  .sports-pane .sp-summary-item:first-child,
+  .sports-pane .sp-summary-item:last-child {
+    padding: 9px 0;
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .sports-pane .sp-summary-item:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .sports-pane .tab-meta {
+    display: flex;
+    padding-bottom: 4px;
+  }
+
+  .sports-pane .sp-tab-chip-label {
+    display: none;
+  }
+
+  .sports-pane .sp-tab-chip {
+    padding: 2px;
+  }
+
+  .sports-pane .sp-hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .sports-pane .sp-hero-figure {
+    max-width: 260px;
+    width: 100%;
+    margin: 0 auto;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .sports-pane .sp-gallery {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .sports-pane .sk-plate,
+  .sports-pane .sk-plate.is-wide,
+  .sports-pane .sk-plate.is-third {
+    grid-column: 1 / -1;
+  }
+
+  .sports-pane .sk-plate.is-third .sk-meta {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .sports-pane .sk-plate.is-wide .sk-frame img {
+    transform: none !important;
+  }
+}
