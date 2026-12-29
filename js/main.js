@@ -147,6 +147,8 @@
     { label: 'whoami', hint: '', run: say('md hassan · m.tech @ iit kanpur · computer vision, generative AI, photonics') },
     { label: 'help', hint: 'shortcuts', run: say('/ or ⌘K  open this palette\ng then r/p/e/c  research, projects, experience, contact\nt  toggle theme\nesc  close') }
   ];
+  // These two case studies are only on the research page.
+  if (PROFILE === 'photonics') commands = commands.filter(function (c) { return !/intrusion|phishing/.test(c.label); });
   // Hidden commands: only match when typed in full.
   var hidden = [
     { label: 'sudo hire hassan', run: say('permission granted. next step: ' + EMAIL) },
