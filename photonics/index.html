@@ -259,7 +259,7 @@
         <!-- CASE STUDIES -->
         <section id="projects" class="block" data-file="Case studies">
           <h2>Case studies</h2>
-          <p class="intro">Two photonics projects, one under way and one planned, followed by four computing projects: the machine-learning and measurement experience I bring to them.</p>
+          <p class="intro">Two photonics projects, one under way and one planned, followed by two computing projects: the machine-learning and measurement experience I bring to them.</p>
 
           <!-- Automatic mode-locked fibre laser -->
           <article class="case" id="fibre-laser">
@@ -345,40 +345,6 @@
               <dd>Testing on traffic captured on different networks, to see how well the features hold up away from the data they were trained on.</dd>
             </dl>
             <p class="case-links mono"><button type="button" class="pv-btn mono" data-preview="vpn" data-repo="MohdHassaan12/VPN-Detection-Deanonymisation" data-name="VPN-IDX">▶ preview</button><a href="https://github.com/MohdHassaan12/VPN-Detection-Deanonymisation" target="_blank" rel="noopener">source on GitHub ↗</a></p>
-          </article>
-
-          <!-- IDS -->
-          <article class="case" id="ids">
-            <p class="mono k">2024 · ML engineer · Python, scikit-learn, Docker</p>
-            <h3>Intrusion detection with fewer false alarms</h3>
-            <dl class="case-grid">
-              <dt>Problem</dt>
-              <dd>Network intrusion detectors that raise too many false alerts get ignored, and slow ones can't keep up with busy networks.</dd>
-              <dt>What I did</dt>
-              <dd>Engineered features from NetFlow records and packet captures (PCAP), trained ML models to classify threats and flag anomalies in real time, and benchmarked them against signature-based IDS baselines.</dd>
-              <dt>Result</dt>
-              <dd>A deployed, Dockerised detector with inference latency under 10 ms per prediction, fast enough for high-throughput traffic.</dd>
-              <dt>Next</dt>
-              <dd>Reusing the flow features from the VPN project here, since both look at the same kind of traffic.</dd>
-            </dl>
-            <p class="case-links mono"><button type="button" class="pv-btn mono" data-preview="ids" data-repo="MohdHassaan12/ai-powered-intrusion-detection-system" data-name="Intrusion detection">▶ preview</button><a href="https://github.com/MohdHassaan12/ai-powered-intrusion-detection-system" target="_blank" rel="noopener">source on GitHub ↗</a></p>
-          </article>
-
-          <!-- Phishing -->
-          <article class="case" id="phishing">
-            <p class="mono k">Aug 2024 – May 2025 · Python, Naive Bayes</p>
-            <h3>Phishing detection with rules and a classifier</h3>
-            <dl class="case-grid">
-              <dt>Problem</dt>
-              <dd>Hand-written rules catch known phishing tricks but miss new wording. A classifier on its own can miss obvious red flags in the headers.</dd>
-              <dt>What I did</dt>
-              <dd>Combined rule-based checks on headers and content with a Naive Bayes classifier, and added real-time scanning of incoming email.</dd>
-              <dt>Result</dt>
-              <dd>About 95% accuracy on benchmark datasets.</dd>
-              <dt>Next</dt>
-              <dd>Benchmark datasets are cleaner than a real inbox. The next step is to test it on recent, real-world phishing samples.</dd>
-            </dl>
-            <p class="case-links mono"><a href="https://github.com/MohdHassaan12" target="_blank" rel="noopener">GitHub profile ↗</a></p>
           </article>
         </section>
 
