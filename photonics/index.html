@@ -68,14 +68,14 @@
           <a href="#publications" data-file="Publications">Publications</a>
         </div>
         <div class="tree-group">
+          <p class="tree-dir">Lab</p>
+          <a href="#lab" data-file="Photonics lab">Photonics lab</a>
+        </div>
+        <div class="tree-group">
           <p class="tree-dir">Work</p>
           <a href="#projects" data-file="Case studies">Case studies</a>
           <a href="#more-projects" data-file="More projects">More projects</a>
           <a href="#experience" data-file="Experience">Experience</a>
-        </div>
-        <div class="tree-group">
-          <p class="tree-dir">Lab</p>
-          <a href="#lab" data-file="Photonics lab">Photonics lab</a>
         </div>
         <div class="tree-group">
           <p class="tree-dir">Record</p>
@@ -259,6 +259,36 @@
           </article>
         </section>
 
+        <!-- PHOTONICS LAB: experiments from the published content of IIT Kanpur's Photonics Lab Techniques course. -->
+        <section id="lab" class="block" data-file="Photonics lab">
+          <h2>Photonics lab</h2>
+          <p class="intro">My photonics work centres on lasers: how they reach stable operation, and how they can be controlled automatically. It joins my research project with the experiments of the M.Tech lab course.</p>
+          <h3>Research: self-tuning fibre lasers</h3>
+          <p>With <a href="https://www.iitk.ac.in/new/pradeep-kumar" target="_blank" rel="noopener">Prof. Pradeep Kumar</a>, I am working on <a href="#fibre-laser">automatic mode-locked fibre lasers using reinforcement learning</a>. These are the ideas behind the project, and why they matter for integrated photonics too.</p>
+          <table class="ledger">
+            <thead><tr><th>Topic</th><th>In a fibre laser</th><th>On a chip</th></tr></thead>
+            <tbody>
+              <tr><td>Mode-locking</td><td data-label="In a fibre laser">The stable-pulse state the laser has to find and hold</td><td data-label="On a chip">Mode-locked comb lasers can feed many data channels from one light source</td></tr>
+              <tr><td>Laser tuning</td><td data-label="In a fibre laser">Polarisation settings decide whether pulses form</td><td data-label="On a chip">Lasers and resonators must be kept aligned as temperature drifts</td></tr>
+              <tr><td>Pulse and spectrum analysis</td><td data-label="In a fibre laser">Shows whether the laser is truly mode-locked</td><td data-label="On a chip">The same measurements describe the quality of an on-chip laser</td></tr>
+              <tr><td>Reinforcement learning</td><td data-label="In a fibre laser">An agent replaces manual tuning</td><td data-label="On a chip">A route to photonic circuits that calibrate themselves</td></tr>
+            </tbody>
+          </table>
+          <h3 class="lab-next">M.Tech lab course: Photonics Lab Techniques</h3>
+          <p>The hands-on core of my M.Tech. These are the parts of its <a href="https://iitk.ac.in/celp/course-content" target="_blank" rel="noopener">experiment list</a> closest to my research, and what each one means on a chip.</p>
+          <table class="ledger">
+            <thead><tr><th>Experiment</th><th>Link to integrated photonics</th></tr></thead>
+            <tbody>
+              <tr><td>Diode laser characteristics</td><td>The basic test of any semiconductor laser, including the on-chip lasers that power photonic circuits</td></tr>
+              <tr><td>Mach-Zehnder and Michelson interferometry</td><td>The Mach-Zehnder interferometer is a building block of on-chip modulators, switches and optical computing meshes</td></tr>
+              <tr><td>Electro-optic and acousto-optic modulation</td><td>How electronic data is written onto light</td></tr>
+              <tr><td>Optical fibre characterisation</td><td>How light is carried to and from a chip, and where it is lost</td></tr>
+              <tr><td>Laser beam parameters</td><td>Beam size and shape decide how well light couples into a waveguide</td></tr>
+              <tr><td>Second-harmonic generation</td><td>Nonlinear optics, also used on chips to create new wavelengths</td></tr>
+            </tbody>
+          </table>
+        </section>
+
         <!-- CASE STUDIES -->
         <section id="projects" class="block" data-file="Case studies">
           <h2>Case studies</h2>
@@ -398,36 +428,6 @@
               <p>Designed social posts, banners and presentations, and kept the brand consistent across them.</p>
             </li>
           </ol>
-        </section>
-
-        <!-- PHOTONICS LAB: experiments from the published content of IIT Kanpur's Photonics Lab Techniques course. -->
-        <section id="lab" class="block" data-file="Photonics lab">
-          <h2>Photonics lab</h2>
-          <p class="intro">My photonics work centres on lasers: how they reach stable operation, and how they can be controlled automatically. It joins my research project with the experiments of the M.Tech lab course.</p>
-          <h3>Research: self-tuning fibre lasers</h3>
-          <p>With <a href="https://www.iitk.ac.in/new/pradeep-kumar" target="_blank" rel="noopener">Prof. Pradeep Kumar</a>, I am working on <a href="#fibre-laser">automatic mode-locked fibre lasers using reinforcement learning</a>. These are the ideas behind the project, and why they matter for integrated photonics too.</p>
-          <table class="ledger">
-            <thead><tr><th>Topic</th><th>In a fibre laser</th><th>On a chip</th></tr></thead>
-            <tbody>
-              <tr><td>Mode-locking</td><td data-label="In a fibre laser">The stable-pulse state the laser has to find and hold</td><td data-label="On a chip">Mode-locked comb lasers can feed many data channels from one light source</td></tr>
-              <tr><td>Laser tuning</td><td data-label="In a fibre laser">Polarisation settings decide whether pulses form</td><td data-label="On a chip">Lasers and resonators must be kept aligned as temperature drifts</td></tr>
-              <tr><td>Pulse and spectrum analysis</td><td data-label="In a fibre laser">Shows whether the laser is truly mode-locked</td><td data-label="On a chip">The same measurements describe the quality of an on-chip laser</td></tr>
-              <tr><td>Reinforcement learning</td><td data-label="In a fibre laser">An agent replaces manual tuning</td><td data-label="On a chip">A route to photonic circuits that calibrate themselves</td></tr>
-            </tbody>
-          </table>
-          <h3 class="lab-next">M.Tech lab course: Photonics Lab Techniques</h3>
-          <p>The hands-on core of my M.Tech. These are the parts of its <a href="https://iitk.ac.in/celp/course-content" target="_blank" rel="noopener">experiment list</a> closest to my research, and what each one means on a chip.</p>
-          <table class="ledger">
-            <thead><tr><th>Experiment</th><th>Link to integrated photonics</th></tr></thead>
-            <tbody>
-              <tr><td>Diode laser characteristics</td><td>The basic test of any semiconductor laser, including the on-chip lasers that power photonic circuits</td></tr>
-              <tr><td>Mach-Zehnder and Michelson interferometry</td><td>The Mach-Zehnder interferometer is a building block of on-chip modulators, switches and optical computing meshes</td></tr>
-              <tr><td>Electro-optic and acousto-optic modulation</td><td>How electronic data is written onto light</td></tr>
-              <tr><td>Optical fibre characterisation</td><td>How light is carried to and from a chip, and where it is lost</td></tr>
-              <tr><td>Laser beam parameters</td><td>Beam size and shape decide how well light couples into a waveguide</td></tr>
-              <tr><td>Second-harmonic generation</td><td>Nonlinear optics, also used on chips to create new wavelengths</td></tr>
-            </tbody>
-          </table>
         </section>
 
         <!-- QUALIFICATIONS -->
