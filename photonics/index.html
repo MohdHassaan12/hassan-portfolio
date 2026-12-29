@@ -116,11 +116,10 @@
           <ul class="focus mono" aria-label="Focus areas"><li>Silicon photonics</li><li>Photonic integrated circuits</li><li>Lasers</li><li>Photonic hardware for AI</li></ul>
 
           <div class="hl-grid" aria-label="Selected work">
-              <a class="hl" href="#photonics">
-                <p class="hl-label mono">M.Tech · photonics</p>
-                
-                <p class="hl-title">Computing with light</p>
-                <p class="hl-note">Lasers, photonic integrated circuits and silicon photonics, studied with one goal: better hardware for AI.</p>
+              <a class="hl" href="#fibre-laser">
+                <p class="hl-label mono">current research · fibre lasers</p>
+                <p class="hl-title">Teaching a laser to tune itself</p>
+                <p class="hl-note">Automatic mode-locked fibre lasers using reinforcement learning, with Prof. Pradeep Kumar at IIT Kanpur.</p>
               </a>
               <a class="hl" href="#teachcheck">
                 <p class="hl-label mono">research · TeachCheck</p>
@@ -151,6 +150,10 @@
               Large AI models are increasingly limited by the cost of moving data, not only by the cost of computing on it. Silicon photonics can carry and
               process that data as light, on chips that can be made at scale. Building such hardware well takes people who understand both the optics and the workload it runs.
               I have trained, evaluated and deployed the machine-learning side, and I am studying the photonics side in depth.
+            </p>
+            <p>
+              My current research brings the two together: with <a href="https://www.iitk.ac.in/new/pradeep-kumar" target="_blank" rel="noopener">Prof. Pradeep Kumar</a> at IIT Kanpur, I am working on
+              <a href="#fibre-laser">automatic mode-locked fibre lasers using reinforcement learning</a>.
             </p>
           </div>
           <dl class="case-grid">
@@ -187,6 +190,7 @@
           <p class="updated mono">last updated · Dec 2026</p>
           <ul class="now-list">
             <li><span class="mono k">study</span> First year of the M.Tech in Photonic Science and Engineering at IIT Kanpur.</li>
+            <li><span class="mono k">work</span> Automatic mode-locked fibre lasers using reinforcement learning, with Prof. Pradeep Kumar at IIT Kanpur.</li>
             <li><span class="mono k">focus</span> Photonic integrated circuits within my M.Tech: waveguides, lasers and silicon photonics, aimed at hardware for AI computing.</li>
             <li><span class="mono k">research</span> Finished TeachCheck (Jul – Nov 2026), an evaluation of AI-generated teaching videos.</li>
             <li><span class="mono k">building</span> A soccer video question-answering project with open vision-language models.</li>
@@ -203,6 +207,7 @@
           <div class="prose">
             <p>
               I am in the first year of the M.Tech in Photonic Science and Engineering at IIT Kanpur, where I am specialising in integrated and silicon photonics, with AI computing as the application.
+              I work with Prof. Pradeep Kumar on fibre lasers that learn to mode-lock themselves through reinforcement learning.
               I also represent postgraduate students on the Departmental Postgraduate Committee.
             </p>
             <p>
@@ -232,9 +237,9 @@
               <p>Using light to move and process data, so that AI computing becomes faster and more energy-efficient.</p>
             </article>
             <article class="interest">
-              <p class="mono k">computing side</p>
-              <h3>Machine learning &amp; evaluation</h3>
-              <p>Machine learning for photonic chip design and testing, building on my work in computer vision and network security.</p>
+              <p class="mono k">current research</p>
+              <h3>Machine learning for photonics</h3>
+              <p>Reinforcement learning for self-tuning lasers, and machine learning for the design and testing of photonic chips.</p>
             </article>
           </div>
           <p class="also">Also interested in: efficient inference on edge devices, video understanding.</p>
@@ -254,7 +259,23 @@
         <!-- CASE STUDIES -->
         <section id="projects" class="block" data-file="Case studies">
           <h2>Case studies</h2>
-          <p class="intro">My next project in photonics, followed by four computing projects: the machine-learning and measurement experience I bring to it.</p>
+          <p class="intro">Two photonics projects, one under way and one planned, followed by four computing projects: the machine-learning and measurement experience I bring to them.</p>
+
+          <!-- Automatic mode-locked fibre laser -->
+          <article class="case" id="fibre-laser">
+            <p class="mono k">in progress · IIT Kanpur · fibre lasers &amp; reinforcement learning</p>
+            <h3>Automatic mode-locked fibre lasers using reinforcement learning</h3>
+            <dl class="case-grid">
+              <dt>Supervisor</dt>
+              <dd><a href="https://www.iitk.ac.in/new/pradeep-kumar" target="_blank" rel="noopener">Prof. Pradeep Kumar</a>, Electrical Engineering and Photonics Science and Engineering, IIT Kanpur.</dd>
+              <dt>Problem</dt>
+              <dd>Mode-locked fibre lasers produce trains of ultrashort light pulses. Reaching that state usually means finding the right polarisation settings inside the laser, and small changes in temperature or fibre stress can push it out again. <a href="https://arxiv.org/abs/2006.05579" target="_blank" rel="noopener">Earlier work</a> (Sun, Kaiser, Brunton and Kutz) shows why simple tuning can get stuck.</dd>
+              <dt>Approach</dt>
+              <dd>Treat tuning as a learning problem. A reinforcement-learning agent adjusts the laser, is rewarded as the output moves towards stable pulses, and learns to find mode-locking without manual tuning.</dd>
+              <dt>Goal</dt>
+              <dd>A laser that starts, holds and recovers mode-locking on its own. Self-tuning light sources matter for photonic circuits too, where many lasers have to stay stable together.</dd>
+            </dl>
+          </article>
 
           <!-- Laser Ising machine -->
           <article class="case" id="laser-ising">
