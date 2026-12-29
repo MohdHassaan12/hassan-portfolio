@@ -254,7 +254,23 @@
         <!-- CASE STUDIES -->
         <section id="projects" class="block" data-file="Case studies">
           <h2>Case studies</h2>
-          <p class="intro">Four computing projects, the machine-learning and measurement experience I bring to photonics. Each is written up as the problem, what I did, what came out of it, and what I would do next.</p>
+          <p class="intro">My next project in photonics, followed by four computing projects: the machine-learning and measurement experience I bring to it.</p>
+
+          <!-- Laser Ising machine -->
+          <article class="case" id="laser-ising">
+            <p class="mono k">planned · Jan – Feb 2027 · photonic computing · Python</p>
+            <h3>Can a laser solve hard optimisation problems?</h3>
+            <dl class="case-grid">
+              <dt>Problem</dt>
+              <dd>Problems such as max-cut, splitting a network into two groups with the most links between them, become very slow on ordinary computers as they grow. <a href="https://arxiv.org/abs/2612.03639" target="_blank" rel="noopener">Yu et al. (2026)</a> built a photonic machine for them, in which a quantum-dot laser's own light-current curve does part of the computing.</dd>
+              <dt>Plan</dt>
+              <dd>Build a software model of the machine in Python, derive the laser's curve from its rate equations, and study how noise and coupling strength change the answers.</dd>
+              <dt>Test</dt>
+              <dd>The public G22 max-cut benchmark over 20 random seeds, compared with the paper's reported 98.45% of the best-known cut and with simulated annealing.</dd>
+              <dt>Fit</dt>
+              <dd>It joins both sides of my work: laser physics from the M.Tech, and algorithms and careful evaluation from computer science.</dd>
+            </dl>
+          </article>
 
           <!-- TeachCheck -->
           <article class="case" id="teachcheck">
