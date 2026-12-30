@@ -266,6 +266,7 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; margin: 0 0 8px; }
 .ledger td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
 .ledger td:first-child { font-weight: 600; white-space: nowrap; }
 .ledger td:last-child { color: var(--ink-2); }
+.courses td:last-child { color: inherit; }
 
 .toolbox { display: grid; grid-template-columns: 110px 1fr; gap: 8px 20px; margin: 0; font-size: 14px; }
 .toolbox dt { color: var(--accent); }
